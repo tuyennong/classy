@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C5CFC">
+<title>Classy – Thời khóa biểu của lớp mình</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#B8A5F5;--purple-d:#7C5CFC;--purple-dd:#6A49E8;--pink:#FFC6D9;--pink-d:#F06292;--mint:#B8E6D0;--blue:#B9DDF8;--cream:#FFF9F5;--bg:#F7F3FF;--ink:#46445A;--ink2:#8A87A0;--card:#fff;--r:18px;--shadow:0 4px 16px rgba(124,92,252,.10)}
+body.dark{--cream:#211D2E;--bg:#211D2E;--ink:#EFEAFB;--ink2:#A79FC0;--card:#2E2942;--shadow:0 4px 16px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--ink)}
+.hidden{display:none!important}
+/* Splash (ảnh 01) */
+#splash{position:fixed;inset:0;background:linear-gradient(180deg,#EFE9FF 0%,#E3D7FF 55%,#CFE8C8 100%);display:flex;flex-direction:column;align-items:center;color:#fff;z-index:200;transition:opacity .5s;overflow:hidden}
+#splash .cloud{position:absolute;font-size:34px;opacity:.85}
+#splash h1{font-size:44px;font-weight:900;color:var(--purple-d);margin-top:16dvh;letter-spacing:.5px}
+#splash p{color:#5B4B8A;font-weight:700;margin-top:2px;text-align:center}
+#splash .school{font-size:110px;margin-top:auto;animation:bounce 1.4s infinite alternate ease-in-out}
+#splash .hills{font-size:19px;color:#4C7A4C;background:rgba(255,255,255,.55);padding:6px 18px;border-radius:999px;margin:10px 0 34px}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+/* Login (ảnh 02/03) */
+#loginWrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 15% 10%,#FFE3EE 0,transparent 45%),radial-gradient(circle at 85% 90%,#D9EFFF 0,transparent 45%),var(--bg)}
+.login-card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:26px 20px;width:100%;max-width:400px}
+.login-card .big{width:74px;height:74px;margin:0 auto;border-radius:50%;background:linear-gradient(145deg,#EFE9FF,#FFE3EE);display:flex;align-items:center;justify-content:center;font-size:38px}
+.login-card h2{text-align:center;font-size:21px;font-weight:900;margin:10px 0 2px}
+.login-card .sub{text-align:center;color:var(--ink2);margin-bottom:16px;font-size:12.5px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:800;margin-bottom:5px;color:var(--ink2)}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1.5px solid #EFE9FB;border-radius:14px;background:#FBF9FF;outline:none;transition:.2s;font-size:14px;font-weight:600}
+body.dark .field input,body.dark .field select,body.dark .field textarea{background:#262139;border-color:#3D3657}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:15px;font-weight:800;font-size:14.5px;background:linear-gradient(135deg,#8B73E8,var(--purple-d));color:#fff;box-shadow:0 4px 12px rgba(124,92,252,.32);transition:.15s;width:100%}
+.btn:active{transform:scale(.97)}
+.btn.pink{background:linear-gradient(135deg,#FF8FAB,#F06292);box-shadow:0 4px 12px rgba(240,98,146,.30)}
+.btn.green{background:linear-gradient(135deg,#4CC38A,#2FBF71);box-shadow:0 4px 12px rgba(47,191,113,.30)}
+.btn.ghost{background:var(--card);color:var(--purple-d);border:1.5px solid #EFE9FB;box-shadow:none}
+.btn.small{width:auto;padding:8px 14px;font-size:12.5px;border-radius:12px}
+.btn.danger{background:#FF8FA3}
+.demo-box{margin-top:16px;background:#FFF3F8;border:2px dashed var(--pink);border-radius:16px;padding:12px;font-size:12.5px;text-align:center}
+body.dark .demo-box{background:#34273E}
+.demo-box b{color:#b04d72}
+.demo-row{display:flex;gap:8px;margin-top:10px}
+.demo-row button{flex:1;padding:9px;border-radius:12px;background:var(--card);border:1.5px solid #FFE0EE;font-weight:800;font-size:12.5px}
+.err{background:#FFE9EE;color:#b03050;padding:10px 12px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none}
+.link{color:var(--purple-d);font-weight:800;font-size:13px}
+.login-foot{text-align:center;margin-top:14px;font-size:13px;color:var(--ink2)}
+.remember-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:13px}
+/* App */
+#app{display:none;max-width:560px;margin:0 auto;min-height:100dvh;position:relative;padding-bottom:104px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(247,243,255,.94);backdrop-filter:blur(8px);padding:12px 14px 8px}
+body.dark .topbar{background:rgba(33,29,46,.94)}
+.topbar .row{display:flex;align-items:center;gap:9px}
+.avatar{width:40px;height:40px;font-size:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;flex:none;border:2px solid #fff;box-shadow:var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1.5px solid #EFE9FB;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800}
+.dot{width:8px;height:8px;border-radius:50%;background:#4CC38A;display:inline-block}
+.dot.off{background:#FF8FA3}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:13px;background:var(--card);border:1.5px solid #EFE9FB;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.badge{position:absolute;top:-5px;right:-5px;background:#FF5D8F;color:#fff;font-size:10.5px;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:800}
+main{padding:6px 14px 14px}
+.view{display:none;animation:fade .25s}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Week strip (ảnh 06/07) */
+.week-nav{display:flex;align-items:center;gap:8px;margin:10px 0}
+.week-nav .wk{flex:1;text-align:center;font-weight:800;font-size:13.5px}
+.arrow{width:34px;height:34px;border-radius:12px;background:var(--card);border:1.5px solid #EFE9FB;font-size:14px;flex:none;color:var(--purple-d);font-weight:900}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border-radius:16px;background:var(--card);border:1.5px solid #EFE9FB;padding:8px 2px;text-align:center;transition:.15s}
+.day .dn{font-size:10.5px;font-weight:800;color:var(--ink2)}
+.day .dnum{font-size:16px;font-weight:900;margin:1px 0}
+.day.sel{background:linear-gradient(160deg,#8B73E8,var(--purple-d));border-color:var(--purple-d);color:#fff;box-shadow:0 5px 13px rgba(124,92,252,.38)}
+.day.sel .dn{color:#EDE7FF}
+.day.today:not(.sel){border:2px solid var(--purple-d);color:var(--purple-d)}
+.day.past{opacity:.55}
+.day .tdot{width:6px;height:6px;border-radius:50%;background:#FF5D8F;margin:2px auto 0}
+.today-lbl{display:inline-block;background:var(--pink);color:#7a3b55;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+.back-today{margin-left:auto}
+/* Schedule cards (ảnh 06) */
+.session-title{display:flex;align-items:center;gap:8px;font-weight:900;margin:18px 2px 9px;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.session-title .pill{font-size:10.5px;background:var(--blue);border-radius:999px;padding:2.5px 9px;font-weight:800;text-transform:none;letter-spacing:0}
+.lesson{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:11px 12px;margin-bottom:9px;display:flex;gap:11px;align-items:center;cursor:pointer;transition:.15s;border-left:6px solid var(--c,#B8A5F5)}
+.lesson:active{transform:scale(.985)}
+.lesson.cancelled{opacity:.65}
+.lesson.cancelled .subj{text-decoration:line-through}
+.licon{width:42px;height:42px;border-radius:14px;background:var(--c,#B8A5F5);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;color:#fff}
+.lmain{flex:1;min-width:0}
+.lmain .subj{font-weight:900;font-size:15.5px}
+.lmeta{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.5;font-weight:600}
+.lroom{font-size:11px;font-weight:800;background:#F3EFFF;color:var(--purple-d);border-radius:999px;padding:2px 9px;white-space:nowrap}
+body.dark .lroom{background:#3D3657}
+.tchip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.tchip.mod{background:#FFE9B8;color:#92600a}
+.tchip.can{background:#FFD6DE;color:#a02c4a}
+.nowchip{background:#FF5D8F;color:#fff}
+.teacher-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mini{font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:10px;background:#F3EFFF;color:var(--purple-d)}
+.mini.red{background:#FFE9EE;color:#b03050}
+body.dark .mini{background:#3D3657}
+.empty{text-align:center;padding:30px 18px;background:var(--card);border-radius:22px;border:2px dashed var(--pink);margin-top:14px}
+.empty .em{font-size:46px}
+.empty b{display:block;font-size:16px;margin-top:8px}
+.empty span{color:var(--ink2);font-size:13px}
+.chat-scroll .empty{padding:16px 14px;margin-top:0}
+.skel{height:72px;border-radius:var(--r);background:linear-gradient(90deg,#F1ECFA,#FBF7FF,#F1ECFA);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px}
+@keyframes sh{to{background-position:-200% 0}}
+.duo{display:flex;gap:9px;margin-top:14px}
+.duo .btn{flex:1}
+/* Bottom nav (ảnh mẫu: có nút + tròn ở giữa) */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--card);border-top:1.5px solid #EFE9FB;max-width:560px;margin:0 auto;box-shadow:0 -4px 18px rgba(124,92,252,.08)}
+.nav-in{display:grid;grid-auto-flow:column;justify-items:center;align-items:end;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;font-weight:800;color:var(--ink2);padding:3px 2px;border-radius:12px;position:relative;min-width:46px}
+.nav-btn .ic{font-size:20px;line-height:1}
+.nav-btn.on{color:var(--purple-d)}
+.nav-btn.on .ic{transform:scale(1.12)}
+.nav-btn .badge{top:-2px;right:2px}
+.nav-plus{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#8B73E8,var(--purple-d));color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(124,92,252,.45);margin-top:-18px;border:3px solid var(--card)}
+.nav-plus:active{transform:scale(.93)}
+/* Cards/forms */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:10px}
+.card h3{font-size:15px;font-weight:900;margin-bottom:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
+.stat{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 8px;text-align:center}
+.stat .v{font-size:22px;font-weight:900;color:var(--purple-d)}
+.stat .l{font-size:11px;color:var(--ink2);font-weight:800;margin-top:2px}
+.stat .e{font-size:19px}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px}
+.tag.pending{background:#FFE9B8;color:#92600a}.tag.confirmed{background:#CFF5DF;color:#146c43}.tag.rejected{background:#FFD6DE;color:#a02c4a}.tag.cancelled{background:#E8E6F2;color:#6b6880}
+.rowline{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1.5px solid #F6F1FC}
+body.dark .rowline{border-color:#3D3657}
+.rowline:last-child{border-bottom:none}
+.muted{color:var(--ink2);font-size:12.5px;font-weight:600}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{width:auto;flex:1}
+/* Modal/sheet */
+.overlay{position:fixed;inset:0;background:rgba(70,68,90,.45);z-index:120;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 15px calc(16px + env(safe-area-inset-bottom));animation:up .25s;color:var(--ink)}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{font-size:17px;font-weight:900;margin-bottom:6px}
+.sheet .grab{width:42px;height:5px;border-radius:99px;background:#DCD6EE;margin:0 auto 12px}
+.detail-head{background:linear-gradient(135deg,#B8A5F5,#8B73E8);color:#fff;border-radius:18px;padding:18px;text-align:center;margin-bottom:12px}
+.detail-head .dic{font-size:40px}
+.detail-head .dsubj{font-size:20px;font-weight:900;margin-top:4px}
+.detail-head .dper{font-size:12.5px;opacity:.92}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;padding:10px 8px;border-radius:14px;background:var(--card);border:1.5px solid #EFE9FB;font-weight:800;font-size:12.5px}
+.seg button.on{background:linear-gradient(135deg,#8B73E8,var(--purple-d));border-color:var(--purple-d);color:#fff}
+.abs-type-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid #EFE9FB;border-radius:16px;padding:13px 14px;margin-bottom:9px;font-weight:800}
+.abs-type-btn .aic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.abs-type-btn small{display:block;color:var(--ink2);font-weight:600;font-size:11.5px}
+.abs-type-btn.on{border-color:var(--purple-d);background:#F3EFFF}
+body.dark .abs-type-btn.on{background:#3D3657}
+.class-bar{display:flex;gap:7px;align-items:center;margin-top:9px}
+.class-bar select{flex:1;padding:9px 10px;border-radius:13px;border:1.5px solid #EFE9FB;background:var(--card);font-weight:800;font-size:13.5px;color:var(--ink);outline:none;min-width:0}
+.class-bar select:focus{border-color:var(--purple)}
+.class-bar .mini{flex:none}
+/* Chat (ảnh 19) */
+#view-chat.active{display:flex;flex-direction:column}
+.chat-scroll{display:flex;flex-direction:column;gap:4px;padding:8px 2px 12px;overflow-y:auto;height:min(38dvh,420px);scroll-behavior:smooth}
+.date-sep{align-self:center;background:#EFE9FB;color:var(--purple-d);font-size:11px;font-weight:800;border-radius:999px;padding:4px 12px;margin:10px 0}
+body.dark .date-sep{background:#3D3657}
+.pinbar{background:#FFF6DE;border:2px solid #FFE9B8;border-radius:16px;padding:10px 12px;font-size:13px;margin-bottom:10px;color:#6b4e00}
+.msg{display:flex;gap:8px;max-width:84%;margin:2px 0}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg .ava{width:31px;height:31px;border-radius:50%;color:#fff;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.bubble{background:var(--card);border-radius:17px 17px 17px 5px;padding:8px 12px;box-shadow:0 2px 8px rgba(124,92,252,.09);font-size:13.5px;font-weight:600;line-height:1.45;word-break:break-word}
+.msg.me .bubble{background:linear-gradient(135deg,#8B73E8,var(--purple-d));color:#fff;border-radius:17px 17px 5px 17px}
+.bubble img{max-width:230px;border-radius:12px;display:block}
+.bubble .nm{font-size:10.5px;font-weight:900;color:var(--purple-d)}
+.msg.me .bubble .nm{color:#EDE7FF}
+.bubble .tm{font-size:10.5px;color:var(--ink2);margin-top:3px;text-align:right}
+.msg.me .bubble .tm{color:#EDE7FF;opacity:.85}
+.msg .acts{font-size:11px;color:var(--ink2);display:flex;gap:6px;margin-top:2px}
+.chat-input{display:flex;gap:7px;align-items:flex-end;background:var(--card);border:1.5px solid #EFE9FB;border-radius:18px;padding:5px;margin-top:9px}
+.chat-input textarea{flex:1;border:none;outline:none;resize:none;padding:8px 6px;max-height:80px;background:transparent;font-size:13.5px;font-weight:600;color:var(--ink)}
+.send-btn{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8B73E8,var(--purple-d));color:#fff;font-size:17px;flex:none}
+.emoji-row{display:flex;gap:3px;flex-wrap:wrap;margin-top:7px}
+.emoji-row button{font-size:19px;padding:3px}
+/* Toast */
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 17px;border-radius:14px;font-size:13px;font-weight:700;z-index:300;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+body.dark #toast{background:#EFEAFB;color:#211D2E}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.notif-item{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin-bottom:9px;cursor:pointer;border-left:5px solid transparent}
+.notif-item.unread{border-left-color:var(--purple-d)}
+h2.page{font-size:19px;font-weight:900;margin:8px 0 3px}
+.subpage{color:var(--ink2);font-size:12.5px;font-weight:600;margin-bottom:12px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;align-items:center}
+.filters select,.filters input{padding:9px 10px;border-radius:12px;border:1.5px solid #EFE9FB;background:var(--card);font-size:12.5px;font-weight:700;color:var(--ink)}
+.tabs{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{padding:8px 14px;border-radius:999px;background:var(--card);border:1.5px solid #EFE9FB;font-weight:800;font-size:12.5px;color:var(--ink2)}
+.tabs button.on{background:var(--purple-d);color:#fff;border-color:var(--purple-d)}
+/* Profile (ảnh 05) */
+.prof-head{background:linear-gradient(150deg,#9D8BFF,var(--purple-d));color:#fff;border-radius:22px;padding:20px 16px 16px;text-align:center;margin-bottom:12px}
+.prof-head .avatar{width:64px;height:64px;font-size:22px;margin:0 auto 8px;border-width:3px}
+.prof-head b{font-size:18px}
+.prof-head .muted{color:#EDE7FF}
+.prof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.prof-stat{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:11px 6px;text-align:center;cursor:pointer}
+.menu-row{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1.5px solid #F6F1FC;font-weight:800;font-size:13.5px;width:100%;text-align:left}
+.menu-row:last-child{border-bottom:none}
+.menu-row .mic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.menu-row .arr{margin-left:auto;color:var(--ink2)}
+.switch{position:relative;width:48px;height:27px;flex:none;margin-left:auto}
+.switch input{opacity:0;width:0;height:0}
+.switch .sld{position:absolute;inset:0;background:#E3DEF5;border-radius:999px;transition:.2s;cursor:pointer}
+.switch .sld:before{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.switch input:checked + .sld{background:var(--purple-d)}
+.switch input:checked + .sld:before{transform:translateX(21px)}
+/* Success + week grid */
+.success-ic{width:96px;height:96px;border-radius:50%;background:linear-gradient(145deg,#7FE3AE,#2FBF71);color:#fff;font-size:48px;display:flex;align-items:center;justify-content:center;margin:16px auto 14px;box-shadow:0 10px 24px rgba(47,191,113,.35)}
+.week-grid{display:grid;grid-template-columns:34px repeat(6,1fr);gap:4px;font-size:10px}
+.week-grid .wh{background:#EFE9FB;color:var(--purple-d);border-radius:8px;padding:5px 2px;text-align:center;font-weight:900}
+.week-grid .wp{background:#F6F1FC;color:var(--ink2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900}
+body.dark .week-grid .wh{background:#3D3657}
+body.dark .week-grid .wp{background:#2E2942}
+.wcell{border-radius:8px;padding:6px 2px;text-align:center;font-weight:800;line-height:1.25;min-height:34px}
+.wcell.mod{outline:2px solid #F5A623}
+.wcell.can{opacity:.45;text-decoration:line-through}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <span class="cloud" style="left:12%;top:8%">☁️</span><span class="cloud" style="right:14%;top:16%;font-size:24px">☁️</span>
+  <span style="position:absolute;left:16%;top:30%">✨</span><span style="position:absolute;right:18%;top:26%">⭐</span>
+  <h1>Classy</h1><p>Thời khóa biểu<br>của lớp mình</p>
+  <div class="school">🏫</div>
+  <div class="hills">🌳 Học tập mỗi ngày cùng lớp mình 🌸</div>
+</div>
+
+<!-- LOGIN (ảnh 02) -->
+<div id="loginWrap" class="hidden">
+  <div class="login-card">
+    <div class="big">👩‍🎓</div>
+    <h2>Chào mừng trở lại! 👋</h2>
+    <div class="sub">Đăng nhập để tiếp tục</div>
+    <div class="err" id="loginErr"></div>
+    <form id="loginForm">
+      <div class="field"><label for="liUser">Tên đăng nhập</label><input id="liUser" required autocomplete="username" placeholder="Nhập tên đăng nhập"></div>
+      <div class="field"><label for="liPass">Mật khẩu</label><input id="liPass" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu"></div>
+      <div class="remember-row">
+        <label style="display:flex;gap:7px;align-items:center;font-weight:700"><input type="checkbox" id="remember" checked> Ghi nhớ đăng nhập</label>
+        <button type="button" class="link" id="forgotBtn">Quên mật khẩu?</button>
+      </div>
+      <button class="btn" type="submit">🚀 Đăng nhập</button>
+    </form>
+    <div class="demo-box">
+      🔑 Tài khoản demo (mật khẩu <b>123456</b>):<br>👩‍🏫 Giáo viên <b>gv.huong</b> · 🧑‍🎓 Học sinh <b>hs.an</b>
+      <div class="demo-row">
+        <button type="button" id="fillTeacher">👩‍🏫 Giáo viên</button>
+        <button type="button" id="fillStudent">🧑‍🎓 Học sinh</button>
+      </div>
+    </div>
+    <div class="login-foot">Chưa có tài khoản? <button class="link" id="toForgot">Đăng ký / Quên mật khẩu</button></div>
+  </div>
+</div>
+
+<!-- QUÊN MẬT KHẨU (ảnh 03) -->
+<div class="overlay" id="forgotOverlay"><div class="sheet">
+  <div class="grab"></div>
+  <div style="text-align:center;font-size:52px">🕊️</div>
+  <h3 style="text-align:center">Quên mật khẩu?</h3>
+  <p class="muted" style="text-align:center;margin-bottom:14px">Nhập tên đăng nhập của bạn để nhận hướng dẫn đặt lại mật khẩu</p>
+  <div class="field"><label for="fgUser">Tên đăng nhập</label><input id="fgUser" placeholder="Nhập tên đăng nhập"></div>
+  <button class="btn" id="fgSubmit">Gửi hướng dẫn</button>
+  <button class="btn ghost" style="margin-top:8px" data-close>Đóng</button>
+  <div style="text-align:center;font-size:44px;margin-top:14px">🧸✉️</div>
+</div></div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="row">
+      <div class="avatar" id="hdrAvatar">?</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:900;font-size:15px" id="hdrName">Xin chào!</div>
+        <div style="font-size:11.5px;color:var(--ink2);font-weight:700"><span id="hdrSub"></span> · <span class="dot" id="onlineDot"></span> <span id="onlineTxt">Đang online</span></div>
+      </div>
+      <button class="icon-btn" id="bellBtn" title="Thông báo" aria-label="Thông báo">🔔<span class="badge hidden" id="bellBadge">0</span></button>
+    </div>
+    <div class="class-bar" id="classBar">
+      <span style="font-size:18px" title="Chọn lớp">🏫</span>
+      <select id="classSelect" aria-label="Chọn lớp"></select>
+      <button class="mini hidden" id="newClassBtn" title="Tạo lớp mới">+ Lớp mới</button>
+      <button class="mini hidden" id="editClassBtn" title="Sửa lớp">✏️ Sửa lớp</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- TRANG CHỦ / LỊCH -->
+    <section class="view active" id="view-schedule">
+      <div id="teacherDash" class="hidden"></div>
+      <div class="week-nav">
+        <button class="arrow" id="prevWeek" aria-label="Tuần trước">‹</button>
+        <div class="wk" id="weekLabel">Tuần này</div>
+        <button class="arrow" id="nextWeek" aria-label="Tuần sau">›</button>
+      </div>
+      <div style="display:flex;align-items:center;margin-bottom:10px;min-height:28px">
+        <h2 class="page" style="margin:0" id="selDateTitle"></h2><span class="today-lbl hidden" id="todayLbl">📍 Hôm nay</span>
+        <button class="mini back-today hidden" id="backToday">↩ Về hôm nay</button>
+      </div>
+      <div class="days" id="daysStrip"></div>
+      <div id="scheduleList" style="margin-top:6px"></div>
+      <div class="duo">
+        <button class="btn pink" id="homeAbsenceBtn">🙋 Báo nghỉ</button>
+        <button class="btn" id="weekViewBtn">📅 Xem tuần</button>
+      </div>
+    </section>
+
+    <!-- BÁO NGHỈ -->
+    <section class="view" id="view-absence">
+      <h2 class="page">🙋 Báo nghỉ</h2>
+      <p class="subpage" id="absenceSub"></p>
+      <div class="tabs" id="absenceTabs">
+        <button data-status="" class="on">Tất cả</button>
+        <button data-status="pending">Chờ duyệt</button>
+        <button data-status="confirmed">Đã duyệt</button>
+        <button data-status="rejected">Từ chối</button>
+      </div>
+      <button class="btn pink" id="openAbsenceBtn" style="margin-bottom:14px">+ Tạo báo nghỉ mới</button>
+      <div id="absenceTeacherFilters" class="filters hidden">
+        <input type="date" id="fAbsDate" aria-label="Lọc theo ngày">
+        <select id="fAbsStatus" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option><option value="pending">Chờ duyệt</option><option value="confirmed">Đã duyệt</option><option value="rejected">Từ chối</option><option value="cancelled">Đã hủy</option></select>
+        <select id="fAbsStudent"><option value="">Tất cả học sinh</option></select>
+        <button class="mini" id="exportBtn" title="Xuất CSV">⬇️ Xuất CSV</button><button class="mini" id="clearAbsFilter">🧹 Xóa lọc</button>
+      </div>
+      <div id="absenceList"></div>
+      <div id="absenceStats" class="hidden"></div>
+    </section>
+
+    <!-- HỌC SINH (GV) -->
+    <section class="view" id="view-students">
+      <h2 class="page">🧑‍🎓 Quản lý học sinh</h2>
+      <p class="subpage" id="studentsSub"></p>
+      <button class="btn" id="addStudentBtn" style="margin-bottom:14px">+ Thêm học sinh mới</button>
+      <div id="studentCountLbl" style="font-weight:800;margin-bottom:10px"></div>
+      <div id="studentList"></div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view" id="view-chat">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;min-width:0"><h2 class="page" style="margin:0" id="chatTitle">💬 Chat lớp</h2><p class="subpage" style="margin:0" id="chatHint"></p></div>
+        <button class="mini hidden" id="lockChatBtn" title="Khóa / mở chat">🔒 Khóa chat</button>
+        <button class="mini hidden" id="announceBtn" title="Gửi thông báo quan trọng">📢 Thông báo</button>
+      </div>
+      <div id="pinBar" style="margin-top:10px"></div>
+      <div class="chat-scroll" id="chatScroll"></div>
+      <div class="emoji-row" id="emojiRow"></div>
+      <div class="chat-input">
+        <button id="imgBtn" title="Gửi ảnh" style="font-size:21px;padding:8px">🖼️</button>
+        <input type="file" id="imgFile" accept="image/*" class="hidden">
+        <textarea id="chatText" rows="1" placeholder="Nhắn tin nhanh..."></textarea>
+        <button class="send-btn" id="sendBtn" title="Gửi tin nhắn">➤</button>
+      </div>
+    </section>
+
+    <!-- THÔNG BÁO -->
+    <section class="view" id="view-notif">
+      <div style="display:flex;align-items:center;gap:8px"><h2 class="page" style="flex:1">🔔 Thông báo</h2><button class="mini" id="readAllBtn">✅ Đọc tất cả</button></div>
+      <div class="tabs" id="notifTabs"><button data-f="all" class="on">Tất cả</button><button data-f="unread">Chưa đọc</button></div>
+      <div id="notifList"></div>
+    </section>
+
+    <!-- HỒ SƠ / CÀI ĐẶT (ảnh 05/20) -->
+    <section class="view" id="view-profile">
+      <div class="prof-head" id="profHead"></div>
+      <div class="prof-stats" id="profStats"></div>
+      <div class="card" style="padding:4px 14px">
+        <button class="menu-row" id="menuInfo"><span class="mic" style="background:#F3EFFF">👤</span> Thông tin cá nhân <span class="arr">›</span></button>
+        <button class="menu-row" id="menuAbsences"><span class="mic" style="background:#FFE9EE">🙋</span> Báo nghỉ của tôi <span class="arr">›</span></button>
+        <button class="menu-row hidden" id="menuStudents"><span class="mic" style="background:#E3F3FF">🧑‍🎓</span> Quản lý học sinh <span class="arr">›</span></button>
+        <button class="menu-row" id="menuPw"><span class="mic" style="background:#FFF3D6">🔑</span> Đổi mật khẩu <span class="arr">›</span></button>
+        <button class="menu-row" id="menuHelp"><span class="mic" style="background:#E6F7EE">💡</span> Trợ giúp &amp; Liên hệ <span class="arr">›</span></button>
+        <button class="menu-row" id="logoutBtn" style="color:#d33"><span class="mic" style="background:#FFE9EE">🚪</span> Đăng xuất <span class="arr">›</span></button>
+      </div>
+      <div class="card" id="profileCard"></div>
+      <div class="card">
+        <h3>⚙️ Cài đặt</h3>
+        <div class="rowline"><span>🔔</span> Thông báo chung<label class="switch"><input type="checkbox" id="setNotif" checked><span class="sld"></span></label></div>
+        <div class="rowline"><span>🔔</span> Nhạc học &amp; báo nghỉ<label class="switch"><input type="checkbox" id="setSound" checked><span class="sld"></span></label></div>
+        <div class="rowline"><span>📳</span> Rung<label class="switch"><input type="checkbox" id="setVibrate" checked><span class="sld"></span></label></div>
+        <div class="rowline"><span>🌙</span> Chế độ tối<label class="switch"><input type="checkbox" id="setDark"><span class="sld"></span></label></div>
+        <div class="rowline"><span>🌐</span> Ngôn ngữ<b style="margin-left:auto">Tiếng Việt ›</b></div>
+        <div class="rowline"><span>ℹ️</span> Phiên bản ứng dụng<b style="margin-left:auto">1.1.0</b></div>
+      </div>
+      <div class="card" id="pwCard">
+        <h3>🔑 Đổi mật khẩu</h3>
+        <div class="field"><label for="oldPw">Mật khẩu cũ</label><input type="password" id="oldPw"></div>
+        <div class="field"><label for="newPw">Mật khẩu mới</label><input type="password" id="newPw"></div>
+        <button class="btn" id="changePwBtn">🔑 Đổi mật khẩu</button>
+      </div>
+    </section>
+  </main>
+
+  <nav><div class="nav-in" id="bottomNav"></div></nav>
+</div>
+
+<!-- CHI TIẾT TIẾT HỌC (ảnh 08) -->
+<div class="overlay" id="lessonOverlay"><div class="sheet">
+  <div class="grab"></div>
+  <div class="detail-head"><div class="dic" id="dIcon">📚</div><div class="dsubj" id="dSubject">Môn học</div><div class="dper" id="dPeriod"></div></div>
+  <div id="dBody"></div>
+  <button class="btn" style="margin-top:14px" data-close>Đóng</button>
+</div></div>
+
+<!-- XEM TUẦN (ảnh 07/09) -->
+<div class="overlay" id="weekOverlay"><div class="sheet">
+  <div class="grab"></div><h3>📅 Xem tuần</h3><p class="muted" id="weekRange" style="margin-bottom:10px"></p>
+  <div id="weekGrid"></div>
+  <button class="btn" style="margin-top:14px" data-close>Đóng</button>
+</div></div>
+
+<!-- BÁO NGHỈ: chọn hình thức + điền thông tin (ảnh 11-14) -->
+<div class="overlay" id="absenceOverlay"><div class="sheet">
+  <div class="grab"></div><h3>🙋 Tạo báo nghỉ <span class="muted" style="float:right;font-size:11px" id="abStepLbl">Bước 1/2</span></h3>
+  <div id="abStep1">
+    <p class="muted" style="margin-bottom:10px">Bạn muốn nghỉ theo hình thức nào?</p>
+    <div id="abTypeList">
+      <button class="abs-type-btn on" data-v="full_day"><span class="aic" style="background:#F3EFFF">📅</span><span>Nghỉ cả ngày<small>Nghỉ nguyên ngày</small></span></button>
+      <button class="abs-type-btn" data-v="half_day"><span class="aic" style="background:#E3F3FF">🌗</span><span>Nghỉ nửa ngày<small>Chỉ nghỉ buổi sáng hoặc chiều</small></span></button>
+      <button class="abs-type-btn" data-v="period"><span class="aic" style="background:#FFE9EE">1️⃣</span><span>Nghỉ 1 tiết<small>Nghỉ một tiết cụ thể</small></span></button>
+      <button class="abs-type-btn" data-v="half_period"><span class="aic" style="background:#FFF3D6">½</span><span>Nghỉ nửa tiết<small>Nghỉ nửa tiết (đầu hoặc cuối)</small></span></button>
+    </div>
+    <button class="btn" id="abNext">Tiếp tục ›</button>
+    <button class="btn ghost" style="margin-top:8px" data-close>Hủy</button>
+  </div>
+  <div id="abStep2" class="hidden">
+    <button class="link" id="abBack">‹ Quay lại</button>
+    <div class="field" style="margin-top:8px"><label for="abDate">📅 Ngày nghỉ</label><input type="date" id="abDate"></div>
+    <div class="field hidden" id="abSessionWrap"><label>🕐 Buổi nghỉ</label>
+      <div class="seg" id="abSessionSeg"><button data-v="morning" class="on">🌅 Buổi sáng</button><button data-v="afternoon">🌇 Buổi chiều</button></div>
+    </div>
+    <div class="field hidden" id="abPeriodWrap"><label for="abPeriod">🔢 Tiết nghỉ</label><select id="abPeriod"></select></div>
+    <div class="field hidden" id="abHalfWrap"><label>✂️ Nửa tiết</label>
+      <div class="seg" id="abHalfSeg"><button data-v="beginning" class="on">◀️ Đầu tiết</button><button data-v="end">Cuối tiết ▶️</button></div>
+    </div>
+    <div class="field"><label for="abReason">💬 Lý do nghỉ</label><input id="abReason" placeholder="Có việc gia đình"></div>
+    <div class="field"><label for="abNote">📝 Ghi chú thêm (không bắt buộc)</label><textarea id="abNote" rows="2" placeholder="Em xin phép nghỉ ạ."></textarea></div>
+    <button class="btn" id="submitAbsence">💌 Gửi thông báo</button>
+    <button class="btn ghost" style="margin-top:8px" data-close>Hủy</button>
+  </div>
+</div></div>
+
+<!-- GỬI BÁO NGHỈ THÀNH CÔNG (ảnh 13) -->
+<div class="overlay" id="successOverlay"><div class="sheet" style="text-align:center">
+  <div class="grab"></div>
+  <div class="success-ic">✓</div>
+  <h3>Gửi báo nghỉ thành công!</h3>
+  <p class="muted" style="margin-bottom:16px">Thông báo của bạn đã được gửi đến giáo viên chủ nhiệm.</p>
+  <button class="btn" id="successViewList">Xem danh sách báo nghỉ</button>
+  <button class="btn ghost" style="margin-top:8px" data-close data-success-close>Tạo báo nghỉ khác</button>
+</div></div>
+
+<!-- THÊM/SỬA TIẾT (GV) -->
+<div class="overlay" id="lessonOverlayForm"><div class="sheet">
+  <div class="grab"></div><h3 id="lfTitle">➕ Thêm tiết học</h3>
+  <input type="hidden" id="lfId">
+  <div class="field"><label for="lfDate">📅 Ngày học</label><input type="date" id="lfDate"></div>
+  <div class="field"><label>🕐 Buổi</label><div class="seg" id="lfSessionSeg"><button data-v="morning" class="on">🌅 Sáng</button><button data-v="afternoon">🌇 Chiều</button></div></div>
+  <div class="field"><label for="lfPeriod">🔢 Tiết số</label><select id="lfPeriod"></select></div>
+  <div class="field"><label for="lfSubject">📚 Môn học</label><select id="lfSubject"></select></div>
+  <div class="field"><label for="lfTeacher">👩‍🏫 Giáo viên giảng dạy</label><input id="lfTeacher" placeholder="Cô Lan"></div>
+  <div style="display:flex;gap:8px">
+    <div class="field" style="flex:1"><label for="lfStart">▶️ Giờ bắt đầu</label><input type="time" id="lfStart"></div>
+    <div class="field" style="flex:1"><label for="lfEnd">⏹️ Giờ kết thúc</label><input type="time" id="lfEnd"></div>
+  </div>
+  <div class="field"><label for="lfRoom">🚪 Phòng học</label><input id="lfRoom" placeholder="A101"></div>
+  <div class="field"><label for="lfNote">📝 Ghi chú</label><textarea id="lfNote" rows="2"></textarea></div>
+  <div class="field"><label for="lfStatus">🏷️ Trạng thái</label><select id="lfStatus"><option value="active">✅ Bình thường</option><option value="cancelled">🚫 Đã hủy</option><option value="modified">✏️ Đã thay đổi</option></select></div>
+  <div class="field" id="lfRecurrenceWrap"><label for="lfRecurrence">🔁 Áp dụng lịch lặp</label>
+    <select id="lfRecurrence"><option value="only_this">1️⃣ Chỉ ngày này</option><option value="following">🔁 Các tuần tiếp theo (12 tuần)</option></select>
+  </div>
+  <button class="btn" id="saveLesson">💾 Lưu tiết học</button>
+  <button class="btn ghost" style="margin-top:8px" data-close>Hủy</button>
+</div></div>
+
+<!-- THÊM/SỬA HỌC SINH (GV) -->
+<div class="overlay" id="studentOverlay"><div class="sheet">
+  <div class="grab"></div><h3 id="stTitle">➕ Thêm học sinh</h3><input type="hidden" id="stId">
+  <div class="field"><label for="stName">👤 Họ và tên</label><input id="stName"></div>
+  <div class="field"><label for="stClass">🏫 Lớp (mỗi học sinh chỉ thuộc 1 lớp)</label><select id="stClass"></select></div>
+  <div style="display:flex;gap:8px">
+    <div class="field" style="flex:1"><label for="stCode">🎫 Mã học sinh</label><input id="stCode"></div>
+    <div class="field" style="flex:1"><label for="stDob">🎂 Ngày sinh</label><input id="stDob" placeholder="12/03/2010"></div>
+  </div>
+  <div class="field"><label for="stGender">⚥ Giới tính</label><select id="stGender"><option value="">— Chọn —</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></div>
+  <div style="display:flex;gap:8px">
+    <div class="field" style="flex:1"><label for="stParent">👨‍👩‍👧 Phụ huynh</label><input id="stParent"></div>
+    <div class="field" style="flex:1"><label for="stParentPhone">☎️ SĐT phụ huynh</label><input id="stParentPhone" placeholder="09xx..."></div>
+  </div>
+  <div class="field"><label for="stAddress">🏠 Địa chỉ</label><input id="stAddress"></div>
+  <div class="field"><label for="stEmail">✉️ Email</label><input id="stEmail"></div>
+  <div style="display:flex;gap:8px">
+    <div class="field" style="flex:1"><label for="stUser">🔑 Tên đăng nhập</label><input id="stUser"></div>
+    <div class="field" style="flex:1"><label for="stPass">🔒 Mật khẩu</label><input id="stPass" placeholder="123456"></div>
+  </div>
+  <div class="field"><label for="stNoteProf">📝 Ghi chú hồ sơ</label><textarea id="stNoteProf" rows="2"></textarea></div>
+  <button class="btn" id="saveStudent">💾 Lưu học sinh</button>
+  <button class="btn ghost" style="margin-top:8px" data-close>Hủy</button>
+  <button class="btn danger hidden" id="delStudentInModal" style="margin-top:8px">🗑️ Xóa học sinh</button>
+</div></div>
+
+<!-- TẠO/SỬA LỚP (GV) -->
+<div class="overlay" id="classOverlay"><div class="sheet">
+  <div class="grab"></div><h3 id="clTitle">🏫 Tạo lớp mới</h3><input type="hidden" id="clId">
+  <div class="field"><label for="clName">🏫 Tên lớp</label><input id="clName" placeholder="10A2"></div>
+  <div class="field"><label for="clYear">📅 Niên khóa</label><input id="clYear" value="2026–2027"></div>
+  <div class="field"><label for="clRoom">🚪 Phòng học chính</label><input id="clRoom" placeholder="A101"></div>
+  <div class="field"><label for="clDesc">📝 Ghi chú lớp</label><textarea id="clDesc" rows="2"></textarea></div>
+  <label class="field" id="clTemplateWrap" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="clTemplate" checked style="width:auto"> 📚 Tự tạo thời khóa biểu mẫu cho lớp</label>
+  <button class="btn" id="saveClass">💾 Lưu lớp</button>
+  <button class="btn ghost" style="margin-top:8px" data-close>Hủy</button>
+  <button class="btn danger hidden" id="delClassBtn" style="margin-top:8px">🗑️ Xóa lớp trống này</button>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let token=localStorage.getItem("classy_token")||"", user=null, subjects=[], selectedDate=new Date(), weekOffset=0;
+let classesList=[], currentClassId=localStorage.getItem("classy_class")||"";
+const cq=()=>encodeURIComponent(currentClassId||"");
+const currentClass=()=>classesList.find(c=>c.id===currentClassId)||classesList[0]||null;
+let chatTimer=null, notifTimer=null, absType="full_day", absSession="morning", absHalf="beginning", lfSession="morning", notifFilter="all";
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayISO=()=>iso(new Date());
+const fmtDate=s=>{const d=new Date(s+"T00:00:00");return d.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"})};
+const fmtTime=s=>s?new Date(s).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}):"";
+function initials(n){return (n||"?").trim().split(/\s+/).slice(-2).map(x=>x[0]).join("").toUpperCase()}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
+async function api(path,opts={}){
+  const r=await fetch(path,{headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...opts});
+  let data; try{data=await r.json()}catch{data={}}
+  if(r.status===401 && token){localStorage.removeItem("classy_token");location.reload()}
+  if(!r.ok) throw new Error(data.detail||data.message||("Lỗi "+r.status));
+  return data;
+}
+function online(on){$("#onlineDot").className="dot"+(on?"":" off");$("#onlineTxt").textContent=on?"Đang online":"Mất kết nối"}
+window.addEventListener("online",()=>online(true)); window.addEventListener("offline",()=>online(false));
+
+/* ---------- Splash / Login / Quên mật khẩu ---------- */
+setTimeout(()=>{$("#splash").style.opacity=0;setTimeout(()=>{$("#splash").remove(); token?boot(true):$("#loginWrap").classList.remove("hidden")},520)},1500);
+$("#fillTeacher").onclick=()=>{$("#liUser").value="gv.huong";$("#liPass").value="123456";toast("Đã điền tài khoản giáo viên 👩‍🏫")};
+$("#fillStudent").onclick=()=>{$("#liUser").value="hs.an";$("#liPass").value="123456";toast("Đã điền tài khoản học sinh 🧑‍🎓")};
+$("#toForgot").onclick=()=>openOverlay("#forgotOverlay");
+$("#loginForm").onsubmit=async e=>{
+  e.preventDefault(); const err=$("#loginErr"); err.style.display="none";
+  try{
+    const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:$("#liUser").value.trim(),password:$("#liPass").value})});
+    const d=await r.json(); if(!r.ok) throw new Error(d.detail||"Đăng nhập thất bại");
+    token=d.access_token;
+    if($("#remember").checked) localStorage.setItem("classy_token",token); else localStorage.removeItem("classy_token");
+    user=d.user; $("#loginWrap").classList.add("hidden"); boot(false); toast("Xin chào "+user.full_name+"! 🎉");
+  }catch(ex){err.textContent="❌ "+ex.message;err.style.display="block"}
+};
+async function doForgot(){
+  const un=$("#fgUser").value.trim(); if(!un){toast("Nhập tên đăng nhập nhé");return}
+  try{const d=await api("/api/auth/forgot",{method:"POST",body:JSON.stringify({username:un})}); toast(d.message); closeOverlays();}catch(ex){toast("❌ "+ex.message)}
+}
+$("#forgotBtn").onclick=()=>{const u=$("#liUser").value.trim(); if(u)$("#fgUser").value=u; openOverlay("#forgotOverlay")};
+$("#fgSubmit").onclick=doForgot;
+$("#fgUser").addEventListener("keydown",e=>{if(e.key==="Enter")doForgot()});
+
+/* ---------- Boot / Nav (ảnh mẫu: nút + tròn ở giữa) ---------- */
+const isTeacher=()=>user&&user.role==="teacher";
+function buildNav(){
+  const mid=isTeacher()?["students","🧑‍🎓","Học sinh"]:["absence","🙋","Báo nghỉ"];
+  const items=[["schedule","🏠","Trang chủ"],["week","📅","Thời khóa biểu"],mid,["notif","🔔","Thông báo"],["chat","💬","Tin nhắn"],["profile","👤","Cá nhân"]];
+  $("#bottomNav").innerHTML=
+    `<button class="nav-btn ${items[0][0]?"on":""}" data-nav="schedule"><span class="ic">🏠</span>Trang chủ</button>
+     <button class="nav-btn" data-nav="week"><span class="ic">📅</span>Thời khóa biểu</button>
+     <button class="nav-plus" id="navPlus" title="${isTeacher()?"Thêm tiết học":"Báo nghỉ ngay"}" aria-label="Thêm">+</button>
+     <button class="nav-btn" data-nav="notif"><span class="ic">🔔</span>Thông báo<span class="badge hidden" id="navNotifBadge">0</span></button>
+     <button class="nav-btn" data-nav="chat"><span class="ic">💬</span>Tin nhắn</button>
+     <button class="nav-btn" data-nav="profile"><span class="ic">👤</span>Cá nhân</button>`;
+  $$("#bottomNav [data-nav]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.nav==="week"){showView("schedule");openWeekView()}
+    else showView(b.dataset.nav);
+  });
+  $("#navPlus").onclick=()=>{isTeacher()?openLessonForm(null):openAbsence()};
+  bindMidNav();
+}
+function bindMidNav(){
+  // nút Báo nghỉ/Học sinh giữa nav (điện thoại hẹp: dùng chung hàng với +)
+  const nav=$("#bottomNav");
+  if(!$("#midNavBtn")){
+    const b=document.createElement("button"); b.className="nav-btn"; b.id="midNavBtn";
+    const m=isTeacher()?["students","🧑‍🎓","Học sinh"]:["absence","🙋","Báo nghỉ"];
+    b.innerHTML=`<span class="ic">${m[1]}</span>${m[2]}`;
+    b.onclick=()=>showView(m[0]);
+    nav.insertBefore(b,nav.children[2]);
+  }
+}
+function showView(v){
+  $$(".view").forEach(s=>{s.classList.remove("active");s.style.display=""});
+  const el=$("#view-"+v); el.classList.add("active"); el.style.display= v==="chat" ? "flex" : "";
+  $$("#bottomNav .nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.nav===v||b.id==="midNavBtn"&&b.innerHTML.includes(v==="students"?"Học sinh":"Báo nghỉ")));
+  if(v==="schedule") loadSchedule();
+  if(v==="absence") loadAbsences();
+  if(v==="students") loadStudents();
+  if(v==="chat") loadChat(true);
+  if(v==="notif") loadNotifs();
+  if(v==="profile") loadProfile();
+  window.scrollTo({top:0});
+}
+$("#bellBtn").onclick=()=>showView("notif");
+$("#homeAbsenceBtn").onclick=()=>isTeacher()?showView("absence"):openAbsence();
+
+/* ---------- Lớp học: dropdown chọn lớp ---------- */
+async function loadClasses(){
+  classesList=await api("/api/classes").catch(()=>[]);
+  if(!classesList.find(c=>c.id===currentClassId)) currentClassId=classesList[0]?classesList[0].id:"";
+  localStorage.setItem("classy_class",currentClassId);
+  const sel=$("#classSelect");
+  sel.innerHTML=classesList.length?classesList.map(c=>`<option value="${c.id}" ${c.id===currentClassId?"selected":""}>🏫 ${escapeHtml(c.name)} · ${c.student_count||0} học sinh</option>`).join(""):'<option value="">Chưa có lớp</option>';
+  sel.disabled=!isTeacher()||classesList.length<=1;
+  $("#newClassBtn").classList.toggle("hidden",!isTeacher());
+  $("#editClassBtn").classList.toggle("hidden",!isTeacher()||!classesList.length);
+  const cur=currentClass();
+  $("#chatTitle").textContent=cur?`💬 Lớp ${cur.name}`:"💬 Chat lớp";
+  $("#chatHint").textContent=cur?`${cur.student_count||0} thành viên`:"";
+  if(isTeacher()&&cur){$("#lockChatBtn").dataset.locked=cur.chat_locked?"1":"0";$("#lockChatBtn").textContent=cur.chat_locked?"🔓 Mở khóa chat":"🔒 Khóa chat"}
+  const sub=$("#absenceSub");
+  if(sub) sub.textContent=isTeacher()?(cur?`Duyệt yêu cầu nghỉ của học sinh lớp ${cur.name}`:""):"Báo nghỉ là thông báo cho giáo viên. Giáo viên sẽ xác nhận có phép hay không nhé.";
+  const ssub=$("#studentsSub");
+  if(ssub) ssub.textContent=cur?`Lớp ${cur.name} có ${cur.student_count||0} học sinh (${cur.active_student_count||0} đang hoạt động). Mỗi học sinh chỉ thuộc 1 lớp.`:"Chưa có lớp nào.";
+  fillStudentClassOptions();
+  return classesList;
+}
+function fillStudentClassOptions(){
+  const sel=$("#stClass"); if(!sel)return; const cur=sel.value;
+  sel.innerHTML=classesList.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}${c.year?" · "+escapeHtml(c.year):""} (${c.student_count||0} HS)</option>`).join("");
+  sel.value=cur||currentClassId;
+}
+async function selectClass(cid){
+  currentClassId=cid; localStorage.setItem("classy_class",cid);
+  chatHash=""; lastChatClass="";
+  await loadClasses();
+  const active=document.querySelector(".view.active")?.id||"view-schedule";
+  if(active==="view-schedule"){loadSchedule(); if(isTeacher())loadDashboard()}
+  else if(active==="view-absence")loadAbsences();
+  else if(active==="view-students")loadStudents();
+  else if(active==="view-chat")loadChat(true);
+  toast("Đã chuyển sang lớp "+(currentClass()?.name||"")+" 🏫");
+}
+$("#classSelect").addEventListener("change",e=>selectClass(e.target.value));
+function openClassForm(cls=null){
+  $("#clTitle").textContent=cls?`✏️ Sửa lớp ${cls.name}`:"🏫 Tạo lớp mới";
+  $("#clId").value=cls?cls.id:""; $("#clName").value=cls?cls.name:""; $("#clYear").value=cls?cls.year||"2026–2027":"2026–2027";
+  $("#clRoom").value=cls?cls.room||"":""; $("#clDesc").value=cls?cls.description||"":"";
+  $("#clTemplateWrap").classList.toggle("hidden",!!cls);
+  $("#delClassBtn").classList.toggle("hidden",!cls);
+  openOverlay("#classOverlay");
+}
+$("#newClassBtn").onclick=()=>openClassForm(null);
+$("#editClassBtn").onclick=()=>openClassForm(currentClass());
+$("#saveClass").onclick=async()=>{
+  const id=$("#clId").value;
+  const body={name:$("#clName").value.trim(),year:$("#clYear").value.trim()||null,room:$("#clRoom").value.trim()||null,description:$("#clDesc").value.trim()||null,generate_template:$("#clTemplate").checked};
+  if(!body.name){toast("Nhập tên lớp nhé, VD: 10A2");return}
+  try{
+    if(id)await api("/api/classes/"+id,{method:"PUT",body:JSON.stringify(body)});
+    else{const d=await api("/api/classes",{method:"POST",body:JSON.stringify(body)}); currentClassId=d.class.id;}
+    closeOverlays(); await loadClasses(); toast(id?"Đã cập nhật lớp ✅":"Đã tạo lớp mới 🎉 Hãy thêm học sinh vào lớp nhé!"); loadSchedule(); if(isTeacher())loadDashboard();
+  }catch(e){toast("❌ "+e.message)}
+};
+$("#delClassBtn").onclick=async()=>{
+  const cls=currentClass(); if(!cls)return;
+  if(!confirm("Xóa lớp này? Lớp phải trống học sinh."))return;
+  try{await api("/api/classes/"+cls.id,{method:"DELETE"});closeOverlays();currentClassId="";await loadClasses();toast("Đã xóa lớp 🗑️");loadSchedule()}catch(e){toast("❌ "+e.message)}
+};
+
+/* ---------- Cài đặt (lưu localStorage, chế độ tối hoạt động thật) ---------- */
+let settings={notif:true,sound:true,vibrate:true,dark:false};
+try{settings={...settings,...JSON.parse(localStorage.getItem("classy_settings")||"{}")}}catch(e){}
+function applySettings(){
+  document.body.classList.toggle("dark",!!settings.dark);
+  const set=(id,v)=>{const el=$(id); if(el)el.checked=!!v};
+  set("#setNotif",settings.notif); set("#setSound",settings.sound); set("#setVibrate",settings.vibrate); set("#setDark",settings.dark);
+}
+function saveSettings(){localStorage.setItem("classy_settings",JSON.stringify(settings));applySettings()}
+[["#setNotif","notif"],["#setSound","sound"],["#setVibrate","vibrate"],["#setDark","dark"]].forEach(([sel,key])=>{
+  document.addEventListener("change",e=>{if(e.target.matches(sel)){settings[key]=e.target.checked;saveSettings();toast(key==="dark"?(settings.dark?"Đã bật chế độ tối 🌙":"Đã tắt chế độ tối ☀️"):"Đã lưu cài đặt ⚙️")}});
+});
+applySettings();
+
+async function boot(fromStorage){
+  try{
+    if(!user){ user=await api("/api/auth/me"); }
+    subjects=await api("/api/subjects").catch(()=>[]);
+    await loadClasses();
+    $("#app").style.display="block";
+    $("#hdrAvatar").textContent=initials(user.full_name); $("#hdrAvatar").style.background=user.color||"#B8A5F5";
+    const firstName=(user.full_name||"").trim().split(/\s+/).pop();
+    $("#hdrName").textContent=`Xin chào, ${firstName}! 👋`;
+    const now=new Date();
+    $("#hdrSub").textContent=now.toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"});
+    $("#teacherDash").classList.toggle("hidden",!isTeacher());
+    $("#lockChatBtn").classList.toggle("hidden",!isTeacher());
+    $("#announceBtn").classList.toggle("hidden",!isTeacher());
+    $("#absenceTeacherFilters").classList.toggle("hidden",!isTeacher());
+    $("#openAbsenceBtn").classList.toggle("hidden",isTeacher());
+    $("#homeAbsenceBtn").textContent=isTeacher()?"🙋 Duyệt báo nghỉ":"🙋 Báo nghỉ";
+    $("#menuStudents").classList.toggle("hidden",!isTeacher());
+    buildNav(); selectedDate=new Date(); weekOffset=0;
+    await loadSchedule(); if(isTeacher()) loadDashboard();
+    online(true);
+    clearInterval(chatTimer); clearInterval(notifTimer);
+    chatTimer=setInterval(()=>{if($("#view-chat").classList.contains("active")&&!document.hidden)loadChat(false)},3000);
+    notifTimer=setInterval(()=>{if(!document.hidden)refreshNotifBadge()},10000);
+    refreshNotifBadge();
+  }catch(e){ localStorage.removeItem("classy_token"); token=""; $("#app").style.display="none"; $("#loginWrap").classList.remove("hidden"); }
+}
+
+/* ---------- Lịch theo ngày ---------- */
+const DAYNAMES=["T2","T3","T4","T5","T6","T7","CN"];
+const DAYLONG=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","Chủ nhật"];
+function mondayOf(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function renderDays(){
+  const mon=mondayOf(new Date()); mon.setDate(mon.getDate()+weekOffset*7);
+  const end=new Date(mon); end.setDate(end.getDate()+6);
+  $("#weekLabel").textContent=`Tuần ${pad(mon.getDate())}/${pad(mon.getMonth()+1)} – ${pad(end.getDate())}/${pad(end.getMonth()+1)}/${end.getFullYear()}`;
+  const realToday=todayISO();
+  $("#daysStrip").innerHTML=DAYNAMES.map((dn,i)=>{
+    const d=new Date(mon); d.setDate(mon.getDate()+i); const ds=iso(d);
+    const sel=ds===iso(selectedDate), isT=ds===realToday, past=ds<realToday;
+    return `<button class="day ${sel?"sel":""} ${isT?"today":""} ${past?"past":""}" data-date="${ds}"><div class="dn">${dn}</div><div class="dnum">${d.getDate()}</div>${isT?'<div class="tdot"></div>':""}</button>`;
+  }).join("");
+  $$("#daysStrip .day").forEach(b=>b.onclick=()=>{selectedDate=new Date(b.dataset.date+"T00:00:00");renderDays();loadSchedule()});
+  const isToday=iso(selectedDate)===realToday;
+  $("#todayLbl").classList.toggle("hidden",!isToday);
+  $("#backToday").classList.toggle("hidden",isToday);
+  const wd=DAYLONG[(selectedDate.getDay()+6)%7];
+  $("#selDateTitle").textContent=`${wd}, ${pad(selectedDate.getDate())}/${pad(selectedDate.getMonth()+1)}/${selectedDate.getFullYear()}`;
+}
+$("#prevWeek").onclick=()=>{weekOffset--;renderDays();loadSchedule()};
+$("#nextWeek").onclick=()=>{weekOffset++;renderDays();loadSchedule()};
+$("#backToday").onclick=()=>{selectedDate=new Date();weekOffset=0;renderDays();loadSchedule()};
+let touchX=null;
+document.addEventListener("touchstart",e=>{if(e.target.closest("#view-schedule"))touchX=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{
+  if(touchX===null||!e.target.closest||!document.querySelector("#view-schedule.active"))return;
+  const dx=e.changedTouches[0].clientX-touchX; touchX=null;
+  if(dx<-60){selectedDate.setDate(selectedDate.getDate()+1)}else if(dx>60){selectedDate.setDate(selectedDate.getDate()-1)}else return;
+  const mon=mondayOf(new Date()); mon.setDate(mon.getDate()+weekOffset*7);
+  const diff=Math.round((mondayOf(selectedDate)-mon)/864e5);
+  if(diff<0){weekOffset--}else if(diff>6){weekOffset++}
+  renderDays(); loadSchedule();
+},{passive:true});
+
+const SUBJ_ICON={"Toán":"🧮","Ngữ văn":"📖","Tiếng Anh":"🌐","Vật lý":"⚛️","Hóa học":"🧪","Sinh học":"🧬","Lịch sử":"🏛️","Địa lý":"🌍","GDCD":"❤️","Thể dục":"⚽"};
+function subjColor(name){const s=subjects.find(x=>x.name===name);return s?s.color:"#B8A5F5"}
+function nowPeriod(){ // tiết đang học (để gắn nhãn "Đang học" như ảnh 09)
+  const n=new Date(); if(iso(n)!==iso(selectedDate))return null;
+  if(n.getHours()<12)return{session:"morning",period:Math.min(5,Math.max(1,Math.floor((n.getHours()*60+n.getMinutes()-450)/45)+1))};
+  return{session:"afternoon",period:Math.min(4,Math.max(1,Math.floor((n.getHours()*60+n.getMinutes()-780)/45)+1))};
+}
+function lessonCard(l){
+  const c=l.color||subjColor(l.subject_name);
+  const np=nowPeriod();
+  const isNow=np&&l.session===np.session&&l.period_number===np.period&&l.status==="active";
+  const badges=(l.status==="cancelled"?'<span class="tchip can">Đã hủy</span>':(l.status==="modified"?'<span class="tchip mod">Đã thay đổi</span>':""))
+    +(isNow?'<span class="tchip nowchip">Đang học</span>':"");
+  const acts=isTeacher()?`<div class="teacher-acts"><button class="mini" data-edit="${l.id}">✏️ Sửa</button>
+    ${l.status==="cancelled"?`<button class="mini" data-restore="${l.id}">↩️ Khôi phục</button>`:`<button class="mini red" data-cancel="${l.id}">🚫 Hủy tiết</button>`}
+    <button class="mini red" data-del="${l.id}">🗑️ Xóa</button></div>`:"";
+  return `<div class="lesson ${l.status==="cancelled"?"cancelled":""}" style="--c:${c}" data-lesson="${l.id}">
+    <div class="licon">${SUBJ_ICON[l.subject_name]||"📚"}</div>
+    <div class="lmain"><div><span class="subj">${l.subject_name}</span>${badges}</div>
+    <div class="lmeta">Tiết ${l.period_number||"–"} · ${l.start_time||""}–${l.end_time||""} · 👩‍🏫 ${l.teacher_name||"—"}${l.note?"<br>📝 "+escapeHtml(l.note):""}</div>${acts}</div>
+    ${l.room?`<span class="lroom">🚪 ${escapeHtml(l.room)}</span>`:""}</div>`;
+}
+let currentLessons=[];
+async function loadSchedule(){
+  if(!user)return; renderDays();
+  $("#scheduleList").innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  try{
+    const list=await api("/api/schedules?date="+iso(selectedDate)+"&class_id="+cq()); currentLessons=list; online(true);
+    if(!list.length){
+      const isToday=iso(selectedDate)===todayISO();
+      $("#scheduleList").innerHTML=`<div class="empty"><div class="em">🌙🐰</div><b>${isToday?"Hôm nay lớp mình chưa có lịch học rồi! 🎉":"Ngày này lớp mình không có tiết học"}</b><span>Tận hưởng thời gian nghỉ ngơi nhé 🌸</span>${isToday?"":'<br><button class="btn small" style="margin-top:14px" onclick="document.getElementById(\'backToday\').click()">↩ Quay về hôm nay</button>'}</div>`;return;
+    }
+    const morning=list.filter(l=>l.session==="morning"), afternoon=list.filter(l=>l.session==="afternoon");
+    let html="";
+    if(morning.length)html+=`<div class="session-title">🌅 Buổi sáng <span class="pill">${morning.length} tiết</span></div>`+morning.map(lessonCard).join("");
+    if(afternoon.length)html+=`<div class="session-title">🌇 Buổi chiều <span class="pill">${afternoon.length} tiết</span></div>`+afternoon.map(lessonCard).join("");
+    $("#scheduleList").innerHTML=html;
+    $$("#scheduleList .lesson").forEach(el=>el.onclick=e=>{
+      if(e.target.closest("[data-edit],[data-del],[data-cancel],[data-restore]"))return;
+      const l=currentLessons.find(x=>x.id===el.dataset.lesson); if(l)showLessonDetail(l);
+    });
+    bindLessonActions();
+  }catch(e){online(false);$("#scheduleList").innerHTML=`<div class="empty"><div class="em">📵</div><b>Không tải được lịch học</b><span>${escapeHtml(e.message)}</span><br><button class="btn small" style="margin-top:12px" onclick="loadSchedule()">🔁 Thử lại</button></div>`}
+}
+function bindLessonActions(){
+  $$("#scheduleList [data-edit]").forEach(b=>b.onclick=()=>{const l=currentLessons.find(x=>x.id===b.dataset.edit);openLessonForm(l)});
+  $$("#scheduleList [data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("Xóa hẳn tiết học này? Học sinh sẽ nhận thông báo."))return;try{await api("/api/schedules/"+b.dataset.del,{method:"DELETE"});toast("Đã xóa tiết học 🗑️");loadSchedule()}catch(e){toast("❌ "+e.message)}});
+  $$("#scheduleList [data-cancel]").forEach(b=>b.onclick=async()=>{if(!confirm("Hủy tiết học này?"))return;const l=currentLessons.find(x=>x.id===b.dataset.cancel);try{await api("/api/schedules/"+l.id,{method:"PUT",body:JSON.stringify({status:"cancelled"})});toast("Đã hủy tiết học 🚫");loadSchedule()}catch(e){toast("❌ "+e.message)}});
+  $$("#scheduleList [data-restore]").forEach(b=>b.onclick=async()=>{const l=currentLessons.find(x=>x.id===b.dataset.restore);try{await api("/api/schedules/"+l.id,{method:"PUT",body:JSON.stringify({status:"active"})});toast("Đã khôi phục tiết học ↩️");loadSchedule()}catch(e){toast("❌ "+e.message)}});
+}
+function showLessonDetail(l){
+  $("#dIcon").textContent=SUBJ_ICON[l.subject_name]||"📚";
+  $("#dSubject").textContent=l.subject_name+(l.status==="cancelled"?" (Đã hủy)":l.status==="modified"?" (Đã thay đổi)":"");
+  $("#dPeriod").textContent=`Tiết ${l.period_number} · ${l.session==="morning"?"Buổi sáng":"Buổi chiều"} · ${fmtDate(l.study_date)}`;
+  $("#dBody").innerHTML=`
+   <div class="rowline"><span>👩‍🏫</span><span class="muted">Giáo viên</span><b style="margin-left:auto">${l.teacher_name||"—"}</b></div>
+   <div class="rowline"><span>🕐</span><span class="muted">Thời gian</span><b style="margin-left:auto">${l.start_time||""} – ${l.end_time||""}</b></div>
+   <div class="rowline"><span>🚪</span><span class="muted">Phòng học</span><b style="margin-left:auto">${l.room||"—"}</b></div>
+   <div class="rowline"><span>📝</span><span class="muted">Ghi chú của giáo viên</span><b style="margin-left:auto;text-align:right">${l.note?escapeHtml(l.note):"—"}</b></div>
+   <div class="rowline"><span>🏷️</span><span class="muted">Trạng thái</span><b style="margin-left:auto">${l.status==="cancelled"?"🚫 Đã hủy":l.status==="modified"?"✏️ Đã thay đổi":"✅ Bình thường"}</b></div>`;
+  openOverlay("#lessonOverlay");
+}
+/* Xem tuần (ảnh 07): lưới tiết theo ngày trong tuần hiện đang xem */
+$("#weekViewBtn").onclick=openWeekView;
+async function openWeekView(){
+  openOverlay("#weekOverlay");
+  const mon=mondayOf(new Date()); mon.setDate(mon.getDate()+weekOffset*7);
+  const end=new Date(mon); end.setDate(end.getDate()+6);
+  $("#weekRange").textContent=`Tuần ${pad(mon.getDate())}/${pad(mon.getMonth()+1)} – ${pad(end.getDate())}/${pad(end.getMonth()+1)}/${end.getFullYear()} · chạm vào ô để xem chi tiết`;
+  $("#weekGrid").innerHTML='<div class="skel"></div>';
+  try{
+    const all=await api("/api/schedules?class_id="+cq());
+    const days=[]; for(let i=0;i<6;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);days.push(iso(d))}
+    const rowsDef=[["morning",1],["morning",2],["morning",3],["morning",4],["morning",5],["afternoon",1],["afternoon",2],["afternoon",3]];
+    let html=`<div class="wh">Tiết</div>`+days.map((ds,i)=>`<div class="wh">${DAYNAMES[i]}<br>${ds.slice(8)}</div>`).join("");
+    rowsDef.forEach(([sess,pn])=>{
+      html+=`<div class="wp">${sess==="morning"?pn:pn+"c"}</div>`;
+      days.forEach(ds=>{
+        const l=all.find(x=>x.study_date===ds&&x.session===sess&&x.period_number===pn);
+        html+=l?`<div class="wcell ${l.status==="cancelled"?"can":l.status==="modified"?"mod":""}" data-wlesson="${l.id}" style="background:${l.color||subjColor(l.subject_name)}33;border:1.5px solid ${l.color||subjColor(l.subject_name)}">${escapeHtml(l.subject_name.split(" ").map(w=>w[0]).join(""))}<br><span style="font-weight:600;font-size:9px">${escapeHtml(l.room||"")}</span></div>`:`<div class="wcell" style="background:#F6F1FC">·</div>`;
+      });
+    });
+    $("#weekGrid").innerHTML=html;
+    window._weekLessons=all;
+    $$("#weekGrid [data-wlesson]").forEach(c=>c.onclick=()=>{const l=all.find(x=>x.id===c.dataset.wlesson); if(l){closeOverlays();showLessonDetail(l)}});
+  }catch(e){$("#weekGrid").innerHTML=`<div class="empty"><div class="em">📵</div><b>Không tải được lịch tuần</b></div>`}
+}
+/* Form tiết học (GV) */
+function fillPeriods(selId,session,def){
+  const max=session==="morning"?5:4; const el=$(selId);
+  el.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}" ${i+1==def?"selected":""}>Tiết ${i+1}</option>`).join("");
+}
+function openLessonForm(l=null){
+  $("#lfTitle").textContent=l?`✏️ Sửa tiết ${l.subject_name}`:"➕ Thêm tiết học mới";
+  $("#lfId").value=l?l.id:"";
+  $("#lfDate").value=l?l.study_date:iso(selectedDate);
+  lfSession=l?l.session:"morning"; syncSeg("#lfSessionSeg",lfSession);
+  fillPeriods("#lfPeriod",lfSession,l?l.period_number:1);
+  $("#lfSubject").innerHTML=(subjects.length?subjects.map(s=>`<option>${s.name}</option>`).join(""):'<option>Toán</option>');
+  if(l)$("#lfSubject").value=l.subject_name;
+  $("#lfTeacher").value=l?l.teacher_name||"":""; $("#lfStart").value=l?l.start_time||"":"07:30"; $("#lfEnd").value=l?l.end_time||"":"08:15";
+  $("#lfRoom").value=l?l.room||"":"A101"; $("#lfNote").value=l?l.note||"":""; $("#lfStatus").value=l?l.status:"active";
+  $("#lfRecurrenceWrap").classList.toggle("hidden",!!l);
+  openOverlay("#lessonOverlayForm");
+}
+$("#lfSessionSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lfSession=b.dataset.v;syncSeg("#lfSessionSeg",lfSession);fillPeriods("#lfPeriod",lfSession,$("#lfPeriod").value)});
+$("#saveLesson").onclick=async()=>{
+  const body={class_id:currentClassId,subject_name:$("#lfSubject").value,teacher_name:$("#lfTeacher").value.trim(),study_date:$("#lfDate").value,session:lfSession,period_number:+$("#lfPeriod").value,
+    start_time:$("#lfStart").value||null,end_time:$("#lfEnd").value||null,room:$("#lfRoom").value.trim()||null,note:$("#lfNote").value.trim()||null,
+    status:$("#lfStatus").value,recurrence_type:$("#lfRecurrence").value};
+  if(!body.study_date){toast("Chọn ngày học nhé 📅");return}
+  try{
+    const id=$("#lfId").value;
+    if(id){const{recurrence_type,...patch}=body;await api("/api/schedules/"+id,{method:"PUT",body:JSON.stringify(patch)})}
+    else await api("/api/schedules",{method:"POST",body:JSON.stringify(body)});
+    closeOverlays(); toast("Đã lưu tiết học, học sinh đã nhận thông báo ✅"); loadSchedule(); if(isTeacher())loadDashboard();
+  }catch(e){toast("❌ "+e.message)}
+};
+/* Dashboard GV (ảnh 16) */
+async function loadDashboard(){
+  try{
+    const d=await api("/api/dashboard?class_id="+cq());
+    const cls=currentClass();
+    $("#teacherDash").innerHTML=`
+      <div class="card" style="background:linear-gradient(135deg,#EFE9FF,#FFE3EE);display:flex;gap:12px;align-items:center">
+        <div style="font-size:38px">🧸</div>
+        <div><b style="font-size:16px">Lớp ${cls?escapeHtml(cls.name):""}</b><div class="muted">Sĩ số: ${d.total_students} học sinh · ${cls&&cls.room?"Phòng "+escapeHtml(cls.room):""}</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="e">🧑‍🎓</div><div class="v">${d.total_students}</div><div class="l">Học sinh</div></div>
+        <div class="stat" style="cursor:pointer" onclick="showView('absence')"><div class="e">🙋</div><div class="v">${d.pending}</div><div class="l">Báo nghỉ chờ duyệt</div></div>
+        <div class="stat"><div class="e">📚</div><div class="v">${d.today_lessons}</div><div class="l">Tiết học hôm nay</div></div>
+      </div>
+      ${d.pending?`<div class="card" style="border:2px solid #FFE9B8;background:#FFFBEB;cursor:pointer;text-align:center" onclick="showView('absence')" title="Duyệt ngay">⏳ Có <b>${d.pending}</b> báo nghỉ đang chờ duyệt 👉</div>`:""}
+      <div class="card" style="padding:4px 14px">
+        <button class="menu-row" onclick="showView('schedule')"><span class="mic" style="background:#F3EFFF">📅</span> Thời khóa biểu <span class="arr">›</span></button>
+        <button class="menu-row" onclick="showView('students')"><span class="mic" style="background:#E3F3FF">🧑‍🎓</span> Danh sách học sinh <span class="arr">›</span></button>
+        <button class="menu-row" onclick="showView('absence')"><span class="mic" style="background:#FFE9EE">🙋</span> Quản lý báo nghỉ <span class="arr">›</span></button>
+        <button class="menu-row" onclick="showView('chat')"><span class="mic" style="background:#E6F7EE">💬</span> Thông báo cho lớp <span class="arr">›</span></button>
+      </div>`;
+  }catch(e){}
+}
+
+/* ---------- Báo nghỉ ---------- */
+const ABS_LABEL={full_day:"Nghỉ cả ngày",half_day:"Nghỉ nửa ngày",period:"Nghỉ 1 tiết",half_period:"Nghỉ nửa tiết"};
+const ABS_TAG={pending:"Chờ duyệt",confirmed:"Đã duyệt",rejected:"Từ chối",cancelled:"Đã hủy"};
+function syncSeg(sel,val){$$(sel+" button").forEach(b=>b.classList.toggle("on",b.dataset.v===val))}
+function segBind(sel,fn){$(sel).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fn(b.dataset.v);syncSeg(sel,b.dataset.v)})}
+segBind("#abSessionSeg",v=>{absSession=v;fillAbsPeriods()});
+segBind("#abHalfSeg",v=>absHalf=v);
+$$("#abTypeList .abs-type-btn").forEach(b=>b.onclick=()=>{
+  absType=b.dataset.v;
+  $$("#abTypeList .abs-type-btn").forEach(x=>x.classList.toggle("on",x===b));
+  syncAbsenceForm();
+});
+function fillAbsPeriods(){
+  const el=$("#abPeriod"); const max=absSession==="morning"?5:4;
+  el.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">Tiết ${i+1}</option>`).join("");
+}
+function syncAbsenceForm(){
+  $("#abSessionWrap").classList.toggle("hidden",!(absType==="half_day"||absType==="period"||absType==="half_period"));
+  $("#abPeriodWrap").classList.toggle("hidden",!(absType==="period"||absType==="half_period"));
+  $("#abHalfWrap").classList.toggle("hidden",absType!=="half_period");
+  fillAbsPeriods();
+}
+function openAbsence(){
+  $("#abDate").value=todayISO();
+  $$("#abTypeList .abs-type-btn").forEach(x=>x.classList.toggle("on",x.dataset.v===absType));
+  syncAbsenceForm();
+  $("#abStep1").classList.remove("hidden"); $("#abStep2").classList.add("hidden"); $("#abStepLbl").textContent="Bước 1/2";
+  openOverlay("#absenceOverlay");
+}
+$("#openAbsenceBtn").onclick=openAbsence;
+$("#abNext").onclick=()=>{$("#abStep1").classList.add("hidden");$("#abStep2").classList.remove("hidden");$("#abStepLbl").textContent="Bước 2/2"};
+$("#abBack").onclick=()=>{$("#abStep2").classList.add("hidden");$("#abStep1").classList.remove("hidden");$("#abStepLbl").textContent="Bước 1/2"};
+$("#submitAbsence").onclick=async()=>{
+  const body={absence_date:$("#abDate").value,absence_type:absType,session:absSession,period_number:+$("#abPeriod").value,half_period_type:absType==="half_period"?absHalf:null,
+    reason:$("#abReason").value.trim(),note:$("#abNote").value.trim()||null};
+  if(absType==="full_day"){body.session=null;body.period_number=null}
+  if(absType==="half_day")body.period_number=null;
+  if(!body.absence_date){toast("Chọn ngày nghỉ nhé 📅");return}
+  if(!body.reason){toast("Nhập lý do nghỉ nhé 💬");return}
+  try{await api("/api/absences",{method:"POST",body:JSON.stringify(body)});closeOverlays();openOverlay("#successOverlay");loadAbsences()}
+  catch(e){toast("❌ "+e.message)}
+};
+$("#successViewList").onclick=()=>{closeOverlays();showView("absence")};
+// Tabs lọc báo nghỉ (ảnh 14)
+$$("#absenceTabs button").forEach(b=>b.onclick=()=>{
+  $$("#absenceTabs button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#fAbsStatus").value=b.dataset.status; loadAbsences();
+});
+async function loadAbsences(){
+  const listEl=$("#absenceList"); listEl.innerHTML='<div class="skel"></div><div class="skel"></div>';
+  try{
+    const params=new URLSearchParams({class_id:currentClassId||""});
+    if(isTeacher()){
+      if($("#fAbsDate").value)params.set("absence_date",$("#fAbsDate").value);
+      if($("#fAbsStatus").value)params.set("status",$("#fAbsStatus").value);
+      if($("#fAbsStudent").value)params.set("student_id",$("#fAbsStudent").value);
+      const studs=await api("/api/students?class_id="+cq()).catch(()=>[]);
+      const sel=$("#fAbsStudent"); const cur=sel.value;
+      sel.innerHTML='<option value="">Tất cả học sinh</option>'+studs.map(s=>`<option value="${s.id}">${s.full_name}</option>`).join(""); sel.value=cur;
+    }else if($("#fAbsStatus").value){params.set("status",$("#fAbsStatus").value)}
+    const list=await api("/api/absences?"+params.toString());
+    if(!list.length){listEl.innerHTML=`<div class="empty"><div class="em">🌸</div><b>Chưa có thông báo nghỉ nào</b><span>Khi bạn cần nghỉ, hãy báo cho giáo viên chủ nhiệm nhé!</span></div>`;return}
+    listEl.innerHTML=list.map(a=>{
+      const detail=[ABS_LABEL[a.absence_type]||a.absence_type,a.session?(a.session==="morning"?"· Buổi sáng":"· Buổi chiều"):"",a.period_number?"· Tiết "+a.period_number:"",a.half_period_type?(a.half_period_type==="beginning"?"· Đầu tiết":"· Cuối tiết"):""].filter(Boolean).join(" ");
+      let acts="";
+      if(isTeacher()&&a.status==="pending")acts=`<div class="btnrow"><button class="btn small danger" data-reject="${a.id}">❌ Từ chối</button><button class="btn small green" data-approve="${a.id}">✅ Duyệt</button></div>`;
+      if(!isTeacher()&&a.status==="pending")acts=`<div class="btnrow"><button class="btn small ghost" data-cancelabs="${a.id}">↩️ Hủy yêu cầu</button></div>`;
+      return `<div class="card" style="border-left:6px solid ${a.status==="confirmed"?"#2FBF71":a.status==="rejected"?"#F06292":a.status==="cancelled"?"#B8B2CC":"#F5A623"}"><div style="display:flex;gap:10px;align-items:center">
+        <div class="avatar" style="background:${a.sender_color||"#B8A5F5"}">${initials(a.student_name||"?")}</div>
+        <div style="flex:1"><b>${escapeHtml(a.student_name||user.full_name)}</b><div class="muted">📅 ${a.absence_date.split("-").reverse().join("/")}</div></div>
+        <span class="tag ${a.status}">${ABS_TAG[a.status]||a.status}</span></div>
+        <div style="margin-top:8px;font-size:13.5px"><b>${detail}</b><br><span class="muted">Lý do:</span> ${escapeHtml(a.reason)}${a.note?"<br><span class='muted'>Ghi chú:</span> "+escapeHtml(a.note):""}${a.review_note?"<br><span class='muted'>GV:</span> "+escapeHtml(a.review_note):""}</div>${acts}</div>`;
+    }).join("");
+    $$("#absenceList [data-cancelabs]").forEach(b=>b.onclick=async()=>{if(!confirm("Hủy yêu cầu nghỉ này?"))return;try{await api("/api/absences/"+b.dataset.cancelabs,{method:"DELETE"});toast("Đã hủy yêu cầu ↩️");loadAbsences()}catch(e){toast("❌ "+e.message)}});
+    $$("#absenceList [data-approve],#absenceList [data-reject]").forEach(b=>b.onclick=async()=>{
+      const st=b.dataset.approve?"confirmed":"rejected"; const note=prompt(st==="confirmed"?"Ghi chú xác nhận (không bắt buộc):":"Lý do từ chối (không bắt buộc):","");
+      if(note===null)return;
+      try{await api("/api/absences/"+(b.dataset.approve||b.dataset.reject)+"/review",{method:"PUT",body:JSON.stringify({status:st,note:note||null})});toast(st==="confirmed"?"Đã xác nhận nghỉ ✅":"Đã từ chối yêu cầu ❌");loadAbsences();loadDashboard()}catch(e){toast("❌ "+e.message)}
+    });
+    if(isTeacher()){
+      const d=await api("/api/dashboard?class_id="+cq()).catch(()=>null);
+      if(d)$("#absenceStats").innerHTML=`<div class="card" style="margin-top:12px"><h3>📊 Thống kê nghỉ học</h3>`+d.absence_stats.map(s=>`<div class="rowline"><span>${escapeHtml(s.full_name)} ${s.student_code?`<span class="chip">${escapeHtml(s.student_code)}</span>`:""}</span><b style="margin-left:auto">🙋 ${s.cnt} lần</b></div>`).join("")+"</div>";
+      $("#absenceStats").classList.remove("hidden");
+    }
+  }catch(e){listEl.innerHTML=`<div class="empty"><div class="em">📵</div><b>Không tải được danh sách</b><span>${escapeHtml(e.message)}</span></div>`}
+}
+["fAbsDate","fAbsStatus","fAbsStudent"].forEach(id=>$("#"+id).addEventListener("change",()=>{
+  $$("#absenceTabs button").forEach(x=>x.classList.toggle("on",x.dataset.status===$("#fAbsStatus").value));
+  loadAbsences();
+}));
+$("#clearAbsFilter").onclick=()=>{$("#fAbsDate").value="";$("#fAbsStatus").value="";$("#fAbsStudent").value="";$$("#absenceTabs button").forEach(x=>x.classList.toggle("on",x.dataset.status===""));loadAbsences()};
+$("#exportBtn").onclick=async()=>{
+  try{const r=await fetch("/api/absences/export.csv?class_id="+cq(),{headers:{Authorization:"Bearer "+token}});const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="danh-sach-nghi-hoc.csv";a.click();toast("Đã xuất danh sách nghỉ học ⬇️")}catch(e){toast("❌ "+e.message)}
+};
+
+/* ---------- Học sinh (GV) ---------- */
+function fillStudentForm(s=null){
+  fillStudentClassOptions();
+  $("#stId").value=s?s.id:"";
+  $("#stName").value=s?s.full_name:"";
+  $("#stClass").value=s?s.class_id:currentClassId;
+  $("#stCode").value=s?(s.student_code||""):"";
+  $("#stDob").value=s?(s.dob||""):"";
+  $("#stGender").value=s?(s.gender||""):"";
+  $("#stParent").value=s?(s.parent_name||""):"";
+  $("#stParentPhone").value=s?(s.parent_phone||""):"";
+  $("#stAddress").value=s?(s.address||""):"";
+  $("#stEmail").value=s?(s.email||""):"";
+  $("#stUser").value=s?s.username:"";
+  $("#stPass").value="";
+  $("#stNoteProf").value=s?(s.profile_note||""):"";
+  $("#stTitle").textContent=s?`✏️ Sửa hồ sơ: ${s.full_name}`:"➕ Thêm học sinh mới";
+  $("#delStudentInModal").classList.toggle("hidden",!s);
+}
+async function loadStudents(){
+  const el=$("#studentList"); el.innerHTML='<div class="skel"></div><div class="skel"></div>';
+  try{
+    const list=await api("/api/students?class_id="+cq());
+    const cur=currentClass();
+    $("#studentCountLbl").textContent=`🏫 Lớp ${cur?cur.name:""} · 👥 ${list.length} học sinh · 🟢 ${list.filter(s=>s.is_active).length} đang hoạt động`;
+    el.innerHTML=list.length?list.map(s=>`<div class="card" style="display:flex;gap:12px;align-items:flex-start">
+      <div class="avatar" style="background:${s.color||"#B8A5F5"}">${initials(s.full_name)}</div>
+      <div style="flex:1;min-width:0"><b>${escapeHtml(s.full_name)}</b> ${s.student_code?`<span class="chip">🎫 ${escapeHtml(s.student_code)}</span>`:""}
+      <div class="muted">${s.gender==="Nam"?"♂️ Nam":s.gender==="Nữ"?"♀️ Nữ":s.gender||""}${s.dob?" · 🎂 "+escapeHtml(s.dob):""} · @${escapeHtml(s.username)}</div>
+      ${s.parent_name?`<div class="muted">👨‍👩‍👧 ${escapeHtml(s.parent_name)}${s.parent_phone?" · ☎ "+escapeHtml(s.parent_phone):""}</div>`:""}
+      ${s.address?`<div class="muted">🏠 ${escapeHtml(s.address)}</div>`:""}
+      <div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${s.is_active?"confirmed":"rejected"}">${s.is_active?"🟢 Đang hoạt động":"🔒 Đã khóa"}</span><span class="tag pending">🙋 ${s.absence_count} lần nghỉ</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:none">
+        <button class="mini" data-editstudent="${s.id}">✏️ Sửa</button>
+        <button class="mini" data-togglestudent="${s.id}" data-on="${s.is_active}">${s.is_active?"🔒 Khóa":"🔓 Mở khóa"}</button>
+        <button class="mini red" data-delstudent="${s.id}">🗑️ Xóa</button></div></div>`).join("")
+      :`<div class="empty"><div class="em">🧑‍🎓</div><b>Lớp chưa có học sinh</b><span>Thêm học sinh đầu tiên cho lớp nhé!</span></div>`;
+    $$("#studentList [data-editstudent]").forEach(b=>b.onclick=()=>{const s=list.find(x=>x.id===b.dataset.editstudent);fillStudentForm(s);openOverlay("#studentOverlay")});
+    $$("#studentList [data-togglestudent]").forEach(b=>b.onclick=async()=>{try{await api("/api/students/"+b.dataset.togglestudent,{method:"PUT",body:JSON.stringify({is_active:b.dataset.on==="1"?0:1})});toast("Đã cập nhật trạng thái tài khoản");loadStudents()}catch(e){toast("❌ "+e.message)}});
+    $$("#studentList [data-delstudent]").forEach(b=>b.onclick=async()=>{if(!confirm("Xóa học sinh này khỏi lớp? Tài khoản sẽ không đăng nhập được nữa."))return;try{await api("/api/students/"+b.dataset.delstudent,{method:"DELETE"});toast("Đã xóa học sinh 🗑️");loadClasses();loadStudents()}catch(e){toast("❌ "+e.message)}});
+  }catch(e){el.innerHTML=`<div class="empty"><div class="em">📵</div><b>Không tải được danh sách</b><span>${escapeHtml(e.message)}</span></div>`}
+}
+$("#addStudentBtn").onclick=()=>{fillStudentForm(null);openOverlay("#studentOverlay")};
+$("#delStudentInModal").onclick=async()=>{
+  const id=$("#stId").value; if(!id)return;
+  if(!confirm("Xóa học sinh này khỏi lớp?"))return;
+  try{await api("/api/students/"+id,{method:"DELETE"});closeOverlays();toast("Đã xóa học sinh 🗑️");loadClasses();loadStudents()}catch(e){toast("❌ "+e.message)}
+};
+$("#saveStudent").onclick=async()=>{
+  const id=$("#stId").value;
+  const body={full_name:$("#stName").value.trim(),username:$("#stUser").value.trim(),password:$("#stPass").value.trim()||"123456",
+    class_id:$("#stClass").value||currentClassId,student_code:$("#stCode").value.trim()||null,dob:$("#stDob").value.trim()||null,
+    gender:$("#stGender").value||null,parent_name:$("#stParent").value.trim()||null,parent_phone:$("#stParentPhone").value.trim()||null,
+    address:$("#stAddress").value.trim()||null,email:$("#stEmail").value.trim()||null,profile_note:$("#stNoteProf").value.trim()||null};
+  if(!body.full_name||!body.username){toast("Nhập đủ họ tên và tên đăng nhập nhé");return}
+  if(!body.class_id){toast("Chọn lớp cho học sinh nhé");return}
+  try{
+    if(id){const{password,...patch}=body; if($("#stPass").value.trim())patch.password=password; await api("/api/students/"+id,{method:"PUT",body:JSON.stringify(patch)})}
+    else await api("/api/students",{method:"POST",body:JSON.stringify(body)});
+    closeOverlays();toast("Đã lưu học sinh ✅");await loadClasses();loadStudents();
+  }catch(e){toast("❌ "+e.message)}
+};
+
+/* ---------- Chat ---------- */
+$("#emojiRow").innerHTML=["😀","😂","🥰","😍","👍","🎉","🙏","😷","📚","💜","🔥","👏"].map(e=>`<button type="button">${e}</button>`).join("");
+$$("#emojiRow button").forEach(b=>b.onclick=()=>{$("#chatText").value+=b.textContent;$("#chatText").focus()});
+$("#chatText").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,90)+"px"});
+$("#chatText").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+// QUAN TRỌNG: bọc arrow — gắn trực tiếp sendChat sẽ truyền MouseEvent vào content gây lỗi
+$("#sendBtn").onclick=()=>sendChat();
+let chatHash="", lastChatClass="", chatLoading=false, chatSending=false;
+async function sendChat(content=null,type="text",attach=null){
+  if(chatSending) return;
+  const txt=(typeof content==="string"?content:$("#chatText").value).trim();
+  if(!txt&&!attach)return;
+  const btn=$("#sendBtn"); btn.disabled=true; btn.textContent="⏳";
+  chatSending=true;
+  try{
+    const r=await api("/api/messages",{method:"POST",body:JSON.stringify({content:txt,message_type:type,attachment_url:attach,class_id:currentClassId})});
+    $("#chatText").value="";$("#chatText").style.height="auto";
+    if(r.message){appendChatMessage(r.message)}
+    await loadChat(true);
+  }catch(e){toast("❌ "+e.message)}
+  finally{btn.disabled=false;btn.textContent="➤";chatSending=false;$("#chatText").focus()}
+}
+function appendChatMessage(m){
+  lastChatClass=currentClassId;
+  const list=(chatCache||[]).concat([m]); chatCache=list;
+  renderChat(list,true);
+}
+let chatCache=[];
+function renderChat(list,forceScroll){
+  const pins=list.filter(m=>m.pinned);
+  $("#pinBar").innerHTML=pins.length?`<div class="pinbar">📌 <b>Thông báo ghim:</b> ${pins.map(p=>escapeHtml(p.content)).join(" · ")}</div>`:"";
+  const box=$("#chatScroll");
+  const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<120;
+  let html="",lastDay="";
+  list.forEach(m=>{
+    const dayKey=(m.created_at||"").slice(0,10);
+    if(dayKey!==lastDay){lastDay=dayKey;const d=new Date(dayKey+"T00:00:00");html+=`<div class="date-sep">📅 ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}</div>`}
+    const me=m.sender_id===user.id;
+    const body=m.message_type==="image"&&m.attachment_url?`<img src="${m.attachment_url}" alt="Ảnh đính kèm">`:`${escapeHtml(m.content)}`;
+    const acts=isTeacher()?`<div class="acts"><button data-pin="${m.id}">${m.pinned?"📌 Đã ghim":"📌 Ghim"}</button><button data-delmsg="${m.id}">🗑️ Xóa</button></div>`:(me?`<div class="acts"><button data-delmsg="${m.id}">🗑️ Xóa</button></div>`:"");
+    html+=`<div class="msg ${me?"me":""}"><div class="ava" style="background:${m.sender_color||"#B8A5F5"}">${initials(m.sender_name)}</div>
+      <div><div class="bubble">${me?"":`<div class="nm">${escapeHtml(m.sender_name)} ${m.sender_role==="teacher"?"👩‍🏫":""}</div>`}${body}<div class="tm">${fmtTime(m.created_at)} ${me?"✓✓":""}</div></div>${acts}</div></div>`;
+  });
+  box.innerHTML=html||'<div class="empty"><div class="em">💬</div><b>Chưa có tin nhắn nào</b><span>Hãy nhắn tin đầu tiên cho lớp nhé!</span></div>';
+  $$("#chatScroll [data-pin]").forEach(b=>b.onclick=async()=>{try{await api("/api/messages/"+b.dataset.pin+"/pin",{method:"POST"});chatHash="";loadChat(true)}catch(e){toast("❌ "+e.message)}});
+  $$("#chatScroll [data-delmsg]").forEach(b=>b.onclick=async()=>{if(!confirm("Xóa tin nhắn này?"))return;try{await api("/api/messages/"+b.dataset.delmsg,{method:"DELETE"});chatHash="";loadChat(true)}catch(e){toast("❌ "+e.message)}});
+  if(forceScroll||nearBottom) requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight});
+}
+async function loadChat(forceScroll){
+  if(chatLoading||!currentClassId) return;
+  chatLoading=true;
+  try{
+    const list=await api("/api/messages?limit=100&class_id="+cq()); online(true); chatCache=list;
+    const hash=list.map(m=>m.id+(m.pinned?"P":"")).join(",")+"|"+list.length+"|"+currentClassId;
+    const changed=hash!==chatHash||lastChatClass!==currentClassId;
+    lastChatClass=currentClassId;
+    if(changed||forceScroll){chatHash=hash;renderChat(list,!!forceScroll)}
+  }catch(e){online(false)}
+  finally{chatLoading=false}
+}
+$("#imgBtn").onclick=()=>$("#imgFile").click();
+$("#imgFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  if(f.size>1_500_000){toast("Ảnh hơi lớn, chọn ảnh nhỏ hơn nhé 📸");return}
+  const rd=new FileReader(); rd.onload=()=>sendChat("📷 Ảnh đính kèm","image",rd.result); rd.readAsDataURL(f); e.target.value="";
+};
+function escapeHtml(s){return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("#lockChatBtn").onclick=async()=>{
+  const locked=!$("#lockChatBtn").dataset.locked||$("#lockChatBtn").dataset.locked==="0";
+  if(!confirm(locked?"Khóa chat lớp này? Học sinh sẽ không nhắn được.":"Mở khóa chat lớp?"))return;
+  try{const d=await api("/api/classes/"+currentClassId+"/chat-lock",{method:"PUT",body:JSON.stringify({locked})});await loadClasses();toast(d.message)}catch(e){toast("❌ "+e.message)}
+};
+$("#announceBtn").onclick=async()=>{
+  const txt=prompt(`Nội dung thông báo quan trọng gửi lớp ${currentClass()?.name||""}:`); if(!txt)return;
+  try{await api("/api/announce",{method:"POST",body:JSON.stringify({content:txt,message_type:"notice",class_id:currentClassId})});toast("Đã gửi thông báo 📢");chatHash="";loadChat(true)}catch(e){toast("❌ "+e.message)}
+};
+
+/* ---------- Thông báo ---------- */
+async function refreshNotifBadge(){
+  try{const list=await api("/api/notifications");const n=list.filter(x=>!x.is_read).length;
+    [["#bellBadge",n],["#navNotifBadge",n]].forEach(([s,v])=>{const el=$(s);if(el){el.textContent=v;el.classList.toggle("hidden",v===0)}});
+  }catch(e){}
+}
+const NOTIF_ICON={schedule:"📅",absence:"🙋",chat:"💬",notice:"📢",info:"🔔"};
+async function loadNotifs(){
+  const el=$("#notifList"); el.innerHTML='<div class="skel"></div>';
+  try{
+    let list=await api("/api/notifications");
+    if(notifFilter==="unread")list=list.filter(x=>!x.is_read);
+    el.innerHTML=list.length?list.map(n=>`<div class="notif-item ${n.is_read?"":"unread"}" data-nid="${n.id}">
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:22px">${NOTIF_ICON[n.type]||"🔔"}</span>
+      <div style="flex:1">${n.title?`<b>${escapeHtml(n.title)}</b><br>`:""}${escapeHtml(n.content||"")}<div class="muted" style="font-size:11px;margin-top:3px">🕐 ${fmtTime(n.created_at)}${n.is_read?"":" · <b style='color:var(--purple-d)'>Chưa đọc</b>"}</div></div></div></div>`).join("")
+      :`<div class="empty"><div class="em">🔔</div><b>${notifFilter==="unread"?"Không có thông báo chưa đọc":"Chưa có thông báo nào"}</b><span>Thông báo mới sẽ hiện ở đây nhé!</span></div>`;
+    $$("#notifList .notif-item").forEach(x=>x.onclick=async()=>{await api("/api/notifications/"+x.dataset.nid+"/read",{method:"PUT"}).catch(()=>{});loadNotifs();refreshNotifBadge()});
+  }catch(e){el.innerHTML=`<div class="empty"><div class="em">📵</div><b>Không tải được thông báo</b></div>`}
+}
+$$("#notifTabs button").forEach(b=>b.onclick=()=>{notifFilter=b.dataset.f;$$("#notifTabs button").forEach(x=>x.classList.toggle("on",x===b));loadNotifs()});
+$("#readAllBtn").onclick=async()=>{await api("/api/notifications/read-all",{method:"PUT"});toast("Đã đánh dấu đã đọc tất cả ✅");loadNotifs();refreshNotifBadge()};
+
+/* ---------- Hồ sơ cá nhân (ảnh 05) ---------- */
+async function loadProfile(){
+  const cls=currentClass();
+  const row=(icon,label,val)=>val?`<div class="rowline"><span>${icon}</span><span class="muted">${label}</span><b style="margin-left:auto;text-align:right">${escapeHtml(val)}</b></div>`:"";
+  $("#profHead").innerHTML=`
+    <div class="avatar" style="background:${user.color||"#B8A5F5"}">${initials(user.full_name)}</div>
+    <b>${escapeHtml(user.full_name)}</b>
+    <div class="muted">${user.role==="teacher"?"👩‍🏫 Giáo viên chủ nhiệm":"🧑‍🎓 Học sinh"}${cls?" · Lớp "+escapeHtml(cls.name):""}</div>
+    <div class="muted" style="font-size:11.5px">@${escapeHtml(user.username)}${user.student_code?" · Mã HS: "+escapeHtml(user.student_code):""}</div>`;
+  $("#profileCard").innerHTML=`
+   <div class="rowline"><span>🏫</span><span class="muted">Lớp học</span><b style="margin-left:auto">${cls?escapeHtml(cls.name)+(cls.year?" ("+escapeHtml(cls.year)+")":""):"—"}</b></div>
+   ${row("🎫","Mã học sinh",user.student_code)}${row("📚","Môn giảng dạy",user.teach_subject)}${row("🎂","Ngày sinh",user.dob)}${row("⚥","Giới tính",user.gender)}
+   ${row("👨‍👩‍👧","Phụ huynh",user.parent_name)}${row("☎️","SĐT phụ huynh",user.parent_phone)}
+   ${row("🏠","Địa chỉ",user.address)}${row("✉️","Email",user.email)}${row("📝","Ghi chú",user.profile_note)}
+   <div class="rowline"><span>🟢</span><span class="muted">Trạng thái</span><b style="margin-left:auto">${user.is_active?"Đang hoạt động":"Đã khóa"}</b></div>`;
+  // thống kê nhanh: thông báo chưa đọc / báo nghỉ / tin nhắn lớp
+  let nUnread=0,nAbs=0,nMsg=0;
+  try{const ns=await api("/api/notifications");nUnread=ns.filter(x=>!x.is_read).length}catch(e){}
+  try{const ab=await api("/api/absences?class_id="+cq());nAbs=ab.filter(a=>a.status==="pending").length}catch(e){}
+  try{const mm=await api("/api/messages?limit=100&class_id="+cq());nMsg=mm.length}catch(e){}
+  $("#profStats").innerHTML=`
+    <div class="prof-stat" onclick="showView('notif')"><div style="font-size:18px">🔔</div><b style="color:var(--purple-d)">${nUnread}</b><div class="muted" style="font-size:11px;font-weight:800">Thông báo chưa đọc</div></div>
+    <div class="prof-stat" onclick="showView('absence')"><div style="font-size:18px">🙋</div><b style="color:var(--purple-d)">${nAbs}</b><div class="muted" style="font-size:11px;font-weight:800">${isTeacher()?"Báo nghỉ chờ duyệt":"Báo nghỉ chờ duyệt"}</div></div>
+    <div class="prof-stat" onclick="showView('chat')"><div style="font-size:18px">💬</div><b style="color:var(--purple-d)">${nMsg}</b><div class="muted" style="font-size:11px;font-weight:800">Tin nhắn lớp</div></div>`;
+}
+$("#menuInfo").onclick=()=>{$("#profileCard").scrollIntoView({behavior:"smooth"})};
+$("#menuAbsences").onclick=()=>showView("absence");
+$("#menuStudents").onclick=()=>showView("students");
+$("#menuPw").onclick=()=>{$("#pwCard").scrollIntoView({behavior:"smooth"})};
+$("#menuHelp").onclick=()=>toast("💡 Hỗ trợ: liên hệ giáo viên chủ nhiệm hoặc gửi tin trong chat lớp nhé!");
+$("#changePwBtn").onclick=async()=>{
+  if(!$("#newPw").value){toast("Nhập mật khẩu mới nhé 🔑");return}
+  try{const d=await api("/api/auth/password",{method:"PUT",body:JSON.stringify({old_password:$("#oldPw").value,new_password:$("#newPw").value})});toast(d.message);$("#oldPw").value=$("#newPw").value=""}catch(e){toast("❌ "+e.message)}
+};
+$("#logoutBtn").onclick=()=>{if(!confirm("Đăng xuất khỏi Classy?"))return;localStorage.removeItem("classy_token");localStorage.removeItem("classy_class");location.reload()};
+
+/* ---------- Overlay helpers ---------- */
+function openOverlay(s){$(s).classList.add("open")}
+function closeOverlays(){$$(".overlay").forEach(o=>o.classList.remove("open"))}
+$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-close]"))o.classList.remove("open")}));
+</script>
+</body>
+</html>

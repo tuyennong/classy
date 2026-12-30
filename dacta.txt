@@ -1,0 +1,619 @@
+# BUILD A COMPLETE VIETNAMESE CLASS SCHEDULE APP – CLASSY
+
+## 1. TỔNG QUAN DỰ ÁN
+
+Xây dựng một ứng dụng quản lý và xem thời khóa biểu dành cho lớp học, tên ứng dụng đề xuất: **Classy – Thời khóa biểu của lớp mình**.
+
+Ứng dụng có giao diện dễ thương (Cute UI), trẻ trung, thân thiện, sử dụng bảng màu Pastel, phù hợp với học sinh THCS và THPT.
+
+Ngôn ngữ toàn bộ ứng dụng: **Tiếng Việt**.
+
+Ứng dụng có 2 loại tài khoản chính:
+
+1. Giáo viên chủ nhiệm (Teacher).
+2. Học sinh (Student).
+
+Mục tiêu:
+- Học sinh dễ dàng xem thời khóa biểu từng ngày.
+- Học sinh có thể thông báo nghỉ học hoặc nghỉ một phần buổi học.
+- Học sinh có thể trò chuyện với các thành viên trong lớp.
+- Giáo viên chủ nhiệm quản lý thời khóa biểu và theo dõi tình trạng nghỉ học của học sinh.
+- Tất cả dữ liệu được đồng bộ theo thời gian thực.
+
+---
+
+## 2. PHONG CÁCH THIẾT KẾ UI/UX
+
+### 2.1. Design System
+
+Phong cách thiết kế: Cute, Minimal, Modern, Pastel.
+
+Màu sắc chủ đạo:
+- Primary: Pastel Purple (#B8A5F5).
+- Secondary: Pastel Pink (#FFC6D9).
+- Background: Soft Cream (#FFF9F5).
+- Mint: (#B8E6D0).
+- Baby Blue: (#B9DDF8).
+- Text: Dark Gray (#46445A).
+
+Yêu cầu:
+- Bo góc lớn (Border Radius 16–24px).
+- Card có bóng đổ nhẹ.
+- Icon dễ thương, đồng nhất.
+- Font chữ tròn, thân thiện, dễ đọc.
+- Sử dụng animation nhẹ khi chuyển trang, mở lịch, chọn ngày.
+- Các nút bấm có hiệu ứng hover và press.
+- Tránh giao diện quá nhiều chữ hoặc quá nhiều màu sắc.
+- Ưu tiên trải nghiệm Mobile First.
+
+### 2.2. Gợi ý giao diện
+
+Thiết kế theo phong cách ứng dụng giáo dục hiện đại kết hợp:
+- Notion.
+- Duolingo.
+- Lịch Google.
+- Các ứng dụng quản lý học tập dành cho Gen Z.
+
+Không sao chép giao diện, chỉ lấy cảm hứng về trải nghiệm.
+
+---
+
+## 3. ĐĂNG NHẬP VÀ PHÂN QUYỀN
+
+### 3.1. Đăng nhập
+
+Hỗ trợ:
+- Đăng nhập bằng tài khoản và mật khẩu.
+- Đăng xuất.
+- Quên mật khẩu.
+- Ghi nhớ đăng nhập.
+
+Sau khi đăng nhập, hệ thống tự động xác định vai trò và điều hướng đến giao diện tương ứng.
+
+### 3.2. Tài khoản học sinh
+
+Mỗi học sinh có:
+- Họ và tên.
+- Ảnh đại diện.
+- Tên đăng nhập.
+- Lớp học.
+- Mã học sinh.
+- Vai trò Student.
+
+Học sinh chỉ được truy cập dữ liệu của lớp mình.
+
+### 3.3. Tài khoản giáo viên chủ nhiệm
+
+Thông tin:
+- Họ và tên.
+- Ảnh đại diện.
+- Môn giảng dạy.
+- Lớp chủ nhiệm.
+- Vai trò Teacher.
+
+Giáo viên có quyền quản lý thời khóa biểu, danh sách học sinh, thông báo nghỉ học và nội dung trao đổi trong lớp.
+
+---
+
+## 4. GIAO DIỆN THỜI KHÓA BIỂU – CHỨC NĂNG CHÍNH
+
+Đây là màn hình quan trọng nhất của ứng dụng.
+
+### 4.1. Giao diện chọn ngày
+
+Ở phía trên màn hình hiển thị thanh chọn thứ trong tuần:
+
+`T2 | T3 | T4 | T5 | T6 | T7 | CN`
+
+Yêu cầu đặc biệt:
+
+- Khi mở ứng dụng, tự động xác định ngày hiện tại (Today).
+- Tự động focus và highlight ngày hôm nay.
+- Tự động hiển thị thời khóa biểu của ngày hôm nay.
+- Ngày hôm nay có màu nổi bật và có nhãn "Hôm nay".
+- Có thể vuốt ngang để chuyển đổi ngày.
+- Có nút quay lại hôm nay khi đang xem ngày khác.
+- Có thể chuyển sang tuần trước hoặc tuần sau.
+- Ngày đã qua, ngày hiện tại và ngày tương lai cần có trạng thái hiển thị khác nhau.
+
+### 4.2. Giao diện thời khóa biểu
+
+Thời khóa biểu được hiển thị dạng các Card theo từng tiết học.
+
+Phân chia thành hai buổi:
+
+**BUỔI SÁNG**
+
+| Tiết | Môn học | Giáo viên | Phòng |
+|---|---|---|---|
+| Tiết 1 | Toán | Cô Lan | A101 |
+| Tiết 2 | Ngữ văn | Thầy Minh | A101 |
+| Tiết 3 | Tiếng Anh | Cô Hoa | A101 |
+| Tiết 4 | Vật lý | Thầy Nam | A101 |
+| Tiết 5 | Hóa học | Cô Mai | A101 |
+
+**BUỔI CHIỀU**
+
+| Tiết | Môn học | Giáo viên | Phòng |
+|---|---|---|---|
+| Tiết 1 | Sinh học | Cô Hương | B201 |
+| Tiết 2 | Lịch sử | Thầy Bình | B201 |
+
+Mỗi Card hiển thị:
+- Số tiết.
+- Tên môn học.
+- Tên giáo viên.
+- Giờ bắt đầu và kết thúc.
+- Phòng học.
+- Màu sắc riêng theo từng môn.
+
+Nếu tiết học bị thay đổi, hiển thị nhãn "Đã thay đổi".
+
+Nếu tiết học bị hủy, hiển thị nhãn "Đã hủy".
+
+Nếu chưa có dữ liệu, hiển thị Empty State dễ thương: "Hôm nay lớp mình chưa có lịch học rồi! 🎉"
+
+### 4.3. Tương tác
+
+Khi nhấn vào một tiết học:
+- Hiển thị thông tin chi tiết.
+- Tên môn học.
+- Giáo viên.
+- Thời gian.
+- Phòng học.
+- Ghi chú của giáo viên.
+
+---
+
+## 5. CHỨC NĂNG DÀNH CHO HỌC SINH
+
+### 5.1. Xem thời khóa biểu
+
+Học sinh có thể:
+- Xem thời khóa biểu theo ngày.
+- Xem thời khóa biểu cả tuần.
+- Xem lịch sử các tuần trước.
+- Xem lịch học sắp tới.
+- Xem thông báo thay đổi tiết học.
+- Xem các tiết học đã bị hủy.
+
+Học sinh không có quyền chỉnh sửa thời khóa biểu.
+
+### 5.2. Chức năng BÁO NGHỈ
+
+Đây là chức năng quan trọng.
+
+Học sinh có thể tạo thông báo nghỉ học theo các hình thức:
+
+1. Nghỉ cả ngày.
+2. Nghỉ nửa ngày (sáng hoặc chiều).
+3. Nghỉ một tiết cụ thể.
+4. Nghỉ nửa tiết.
+
+Khi nhấn nút "Báo nghỉ", hiển thị Bottom Sheet hoặc Modal dễ thương.
+
+Các trường thông tin:
+
+- Ngày nghỉ.
+- Hình thức nghỉ.
+- Buổi nghỉ (nếu chọn nửa ngày).
+- Tiết nghỉ (nếu chọn một tiết).
+- Nửa tiết: đầu tiết hoặc cuối tiết.
+- Lý do nghỉ.
+- Ghi chú thêm (không bắt buộc).
+
+Ví dụ:
+
+Học sinh chọn:
+- Ngày: 29/12/2026.
+- Hình thức: Nghỉ 1 tiết.
+- Tiết: Tiết 3.
+- Lý do: Có việc gia đình.
+
+Sau khi gửi:
+- Tạo một bản ghi nghỉ học.
+- Giáo viên chủ nhiệm nhận được thông báo.
+- Hiển thị trạng thái báo nghỉ.
+- Học sinh có thể xem lại lịch sử báo nghỉ.
+
+Các trạng thái:
+- Chờ xác nhận.
+- Đã xác nhận.
+- Không được chấp nhận.
+- Đã hủy.
+
+Học sinh được phép hủy yêu cầu khi chưa được giáo viên xác nhận.
+
+Giáo viên có thể xác nhận hoặc từ chối yêu cầu, kèm ghi chú.
+
+**Lưu ý:** Báo nghỉ là thông báo cho giáo viên, không tự động được coi là nghỉ học có phép. Giáo viên có quyền xác nhận trạng thái.
+
+### 5.3. Chức năng CHAT LỚP
+
+Xây dựng một phòng chat chung dành cho tất cả thành viên trong lớp.
+
+Chức năng:
+- Gửi tin nhắn văn bản.
+- Gửi emoji.
+- Gửi hình ảnh.
+- Hiển thị avatar người gửi.
+- Hiển thị tên người gửi.
+- Hiển thị thời gian gửi.
+- Hiển thị trạng thái tin nhắn.
+- Tự động cập nhật tin nhắn mới.
+- Cuộn đến tin nhắn mới nhất.
+- Thông báo khi có tin nhắn mới.
+
+Phân quyền:
+- Học sinh được nhắn tin.
+- Giáo viên được nhắn tin.
+- Giáo viên có quyền ghim thông báo quan trọng.
+- Giáo viên có quyền xóa tin nhắn vi phạm.
+- Giáo viên có quyền khóa chat khi cần thiết.
+
+Giao diện chat:
+- Bong bóng tin nhắn bo góc.
+- Tin nhắn của bản thân nằm bên phải.
+- Tin nhắn người khác nằm bên trái.
+- Nền pastel nhẹ nhàng.
+- Có phân chia ngày gửi tin nhắn.
+
+---
+
+## 6. CHỨC NĂNG DÀNH CHO GIÁO VIÊN CHỦ NHIỆM
+
+### 6.1. Dashboard giáo viên
+
+Hiển thị:
+- Tổng số học sinh.
+- Số học sinh đã báo nghỉ hôm nay.
+- Số yêu cầu đang chờ xác nhận.
+- Số tiết học hôm nay.
+- Thời khóa biểu hôm nay.
+
+Có danh sách học sinh báo nghỉ gần đây.
+
+### 6.2. QUẢN LÝ THỜI KHÓA BIỂU
+
+Giáo viên có quyền thêm, sửa, xóa tiết học.
+
+Quy trình:
+
+Bước 1: Chọn ngày trong tuần.
+
+Bước 2: Chọn buổi:
+- Sáng.
+- Chiều.
+
+Bước 3: Chọn tiết học.
+
+Bước 4: Nhập thông tin:
+- Tên môn học.
+- Giáo viên giảng dạy.
+- Giờ bắt đầu.
+- Giờ kết thúc.
+- Phòng học.
+- Ghi chú.
+
+Bước 5: Lưu.
+
+Giáo viên có thể:
+- Thêm tiết học mới.
+- Chỉnh sửa thông tin tiết học.
+- Xóa tiết học.
+- Đổi môn học.
+- Đổi giờ học.
+- Đổi phòng học.
+- Chuyển tiết học sang ngày khác.
+- Hủy tiết học.
+- Khôi phục tiết học đã hủy.
+
+**Yêu cầu quan trọng:**
+
+Giáo viên có thể chỉnh sửa chính xác theo:
+- Ngày cụ thể.
+- Buổi cụ thể.
+- Tiết cụ thể.
+- Khung giờ cụ thể.
+
+Ví dụ:
+
+Thứ 2, buổi sáng, tiết 3:
+- Môn cũ: Vật lý.
+- Môn mới: Toán.
+- Giờ học: 08:30 – 09:15.
+
+Khi lưu, hệ thống chỉ thay đổi đúng tiết học đó, không ảnh hưởng đến các ngày khác hoặc tuần khác.
+
+Nếu cần thay đổi lịch học lặp lại hàng tuần, giáo viên có thể chọn áp dụng cho:
+- Chỉ ngày đang chọn.
+- Các tuần tiếp theo.
+- Toàn bộ lịch từ ngày bắt đầu đến ngày kết thúc.
+
+Mọi thay đổi phải được đồng bộ ngay lập tức đến tài khoản học sinh và tạo thông báo thay đổi lịch.
+
+### 6.3. QUẢN LÝ BÁO NGHỈ
+
+Giáo viên có màn hình quản lý tất cả yêu cầu nghỉ học.
+
+Bộ lọc:
+- Theo ngày.
+- Theo học sinh.
+- Theo buổi.
+- Theo trạng thái.
+
+Thông tin hiển thị:
+- Học sinh.
+- Ngày nghỉ.
+- Hình thức nghỉ.
+- Tiết nghỉ.
+- Lý do.
+- Thời gian gửi.
+- Trạng thái.
+
+Giáo viên có thể:
+- Xác nhận nghỉ.
+- Từ chối.
+- Ghi chú.
+- Xem lịch sử báo nghỉ.
+- Xuất danh sách nghỉ học.
+
+Có thống kê số lần nghỉ theo từng học sinh.
+
+### 6.4. QUẢN LÝ HỌC SINH
+
+Giáo viên có thể:
+- Xem danh sách học sinh.
+- Thêm học sinh.
+- Chỉnh sửa thông tin.
+- Xóa học sinh khỏi lớp.
+- Tạo tài khoản học sinh.
+- Khóa hoặc mở tài khoản.
+
+---
+
+## 7. THÔNG BÁO
+
+Xây dựng hệ thống thông báo trong ứng dụng.
+
+Các trường hợp gửi thông báo:
+
+- Giáo viên thay đổi thời khóa biểu.
+- Giáo viên hủy tiết học.
+- Giáo viên thêm tiết học.
+- Học sinh gửi yêu cầu nghỉ.
+- Giáo viên xác nhận nghỉ.
+- Giáo viên từ chối nghỉ.
+- Có tin nhắn mới trong lớp.
+- Giáo viên gửi thông báo quan trọng.
+
+Có màn hình thông báo riêng, hỗ trợ đánh dấu đã đọc.
+
+---
+
+## 8. CẤU TRÚC MÀN HÌNH
+
+### Student App
+
+1. Splash Screen.
+2. Login.
+3. Home / Thời khóa biểu.
+4. Chi tiết tiết học.
+5. Báo nghỉ.
+6. Lịch sử báo nghỉ.
+7. Chat lớp.
+8. Thông báo.
+9. Hồ sơ cá nhân.
+
+### Teacher App
+
+1. Splash Screen.
+2. Login.
+3. Dashboard.
+4. Quản lý thời khóa biểu.
+5. Thêm / Sửa tiết học.
+6. Quản lý báo nghỉ.
+7. Chi tiết báo nghỉ.
+8. Quản lý học sinh.
+9. Chat lớp.
+10. Thông báo.
+11. Hồ sơ cá nhân.
+
+---
+
+## 9. DATABASE DESIGN
+
+Thiết kế database có khả năng mở rộng.
+
+Các bảng chính:
+
+### users
+- id
+- full_name
+- username
+- password_hash
+- avatar
+- role
+- class_id
+- created_at
+
+### classes
+- id
+- class_name
+- school_year
+- teacher_id
+
+### subjects
+- id
+- subject_name
+- color
+- icon
+
+### schedules
+- id
+- class_id
+- subject_id
+- teacher_name
+- weekday
+- study_date
+- session
+- period_number
+- start_time
+- end_time
+- room
+- note
+- status
+- recurrence_type
+- created_by
+- updated_at
+
+### absence_requests
+- id
+- student_id
+- class_id
+- absence_date
+- absence_type
+- session
+- period_number
+- half_period_type
+- reason
+- note
+- status
+- reviewed_by
+- reviewed_at
+- created_at
+
+### messages
+- id
+- class_id
+- sender_id
+- message_type
+- content
+- attachment_url
+- created_at
+- deleted_at
+
+### notifications
+- id
+- user_id
+- title
+- content
+- type
+- reference_id
+- is_read
+- created_at
+
+### message_pins
+- id
+- class_id
+- message_id
+- pinned_by
+- created_at
+
+---
+
+## 10. YÊU CẦU KỸ THUẬT
+
+Xây dựng ứng dụng theo kiến trúc có thể mở rộng.
+
+Đề xuất công nghệ:
+
+Frontend:
+- React Native hoặc Flutter nếu triển khai Android.
+- React + Tailwind CSS nếu triển khai Web App.
+- Ưu tiên giao diện responsive.
+
+Backend:
+- Python FastAPI hoặc Node.js.
+- REST API.
+- WebSocket cho chat và cập nhật thời khóa biểu.
+
+Database:
+- PostgreSQL.
+
+Authentication:
+- JWT.
+- Password hashing.
+- Role-Based Access Control (RBAC).
+
+Storage:
+- Lưu ảnh đại diện và hình ảnh chat.
+
+### Yêu cầu bảo mật
+
+- Học sinh chỉ truy cập được lớp của mình.
+- Giáo viên chỉ quản lý lớp được phân công.
+- Không cho phép học sinh chỉnh sửa thời khóa biểu.
+- API phải kiểm tra quyền truy cập ở phía backend.
+- Không lưu mật khẩu dạng plaintext.
+- Kiểm tra dữ liệu đầu vào.
+- Chống truy cập trái phép vào dữ liệu của lớp khác.
+
+---
+
+## 11. CÁC YÊU CẦU UX QUAN TRỌNG
+
+1. Mở app phải tự động focus vào ngày hôm nay.
+2. Chuyển ngày phải mượt mà, không tải lại toàn bộ ứng dụng.
+3. Mọi thao tác thêm, sửa, xóa phải có xác nhận phù hợp.
+4. Khi không có dữ liệu phải có Empty State dễ thương.
+5. Có Loading Skeleton.
+6. Có Toast thông báo thành công hoặc thất bại.
+7. Có trạng thái Offline / Online.
+8. Giao diện phải tối ưu cho điện thoại Android.
+9. Hạn chế các thao tác phức tạp.
+10. Các chức năng chính phải truy cập được trong tối đa 2–3 lần chạm.
+
+---
+
+## 12. DỮ LIỆU DEMO
+
+Tự động tạo dữ liệu mẫu để kiểm thử:
+
+- 1 lớp 10A1.
+- 1 giáo viên chủ nhiệm.
+- 10 học sinh.
+- 10 môn học.
+- Thời khóa biểu từ thứ 2 đến thứ 7.
+- Dữ liệu nghỉ học mẫu.
+- Tin nhắn chat mẫu.
+
+Tạo sẵn:
+- 1 tài khoản giáo viên.
+- 3 tài khoản học sinh.
+
+Hiển thị thông tin đăng nhập demo trên màn hình Login hoặc tài liệu README.
+
+---
+
+## 13. KẾT QUẢ CẦN BÀN GIAO
+
+Không chỉ tạo mockup giao diện.
+
+Hãy xây dựng một ứng dụng có thể chạy và tương tác thực tế.
+
+Yêu cầu bàn giao:
+
+1. Source code hoàn chỉnh.
+2. Cấu trúc thư mục rõ ràng.
+3. Database schema và migration.
+4. Backend API.
+5. Frontend đầy đủ.
+6. Authentication và phân quyền.
+7. Dữ liệu demo.
+8. Hướng dẫn cài đặt.
+9. Hướng dẫn chạy ứng dụng.
+10. README bằng tiếng Việt.
+
+### QUY TẮC TRIỂN KHAI
+
+- Ưu tiên hoàn thiện chức năng thời khóa biểu trước.
+- Sau đó triển khai báo nghỉ.
+- Tiếp theo là quản lý giáo viên và học sinh.
+- Cuối cùng là chat và thông báo realtime.
+- Không để các nút bấm chỉ mang tính trang trí.
+- Không sử dụng dữ liệu giả cố định thay cho chức năng backend khi triển khai bản hoàn chỉnh.
+- Xử lý đầy đủ các trạng thái loading, error, empty và success.
+- Kiểm thử quyền truy cập của cả Teacher và Student.
+
+**Mục tiêu cuối cùng: Một ứng dụng thời khóa biểu học đường tiếng Việt có giao diện cute, dễ sử dụng, hoạt động thực tế và có thể triển khai cho nhiều lớp học khác nhau.**
